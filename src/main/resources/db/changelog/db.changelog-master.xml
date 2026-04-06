@@ -1,0 +1,2881 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd
+http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-3.8.xsd">
+
+    <changeSet id="AMUPDATEPRIKEY00" author="Akshay Mewada">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <primaryKeyExists tableName="databasechangelog"/>
+            </not>
+        </preConditions>
+        <sql dbms="mysql" splitStatements="true">
+            alter table databasechangelog add primary key(ORDEREXECUTED);
+        </sql>
+    </changeSet>
+
+    <changeSet id="300120210116" author="Jignesh Kapadia">
+        <createTable tableName="test">
+            <column name="clientgroupid" type="bigint">
+                <constraints primaryKey="true"
+                             primaryKeyName="clientgroupid_id_pk"/>
+            </column>
+            <column name="name" type="varchar(250)"/>
+            <column name="cgstatus" type="varchar(15)"/>
+            <column defaultValueComputed="CURRENT_TIMESTAMP"
+                    name="createdon" type="TIMESTAMP"/>
+            <column defaultValueComputed="CURRENT_TIMESTAMP"
+                    name="lastmodifiedon" type="TIMESTAMP"/>
+        </createTable>
+        <addAutoIncrement tableName="test"
+                          columnName="clientgroupid" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+    </changeSet>
+    <!--    Create Country Master Table-->
+    <changeSet id="VK0000000001" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmcountry"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmcountry">
+            <column name="countryid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmcountry_countryid_pk" unique="true"
+                             uniqueConstraintName="tblmcountry_countryid_unq"/>
+            </column>
+            <column name="name" type="varchar(250)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="is_delete" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+        </createTable>
+    </changeSet>
+    <!--    Create State Master Table-->
+    <changeSet id="VK0000000002" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmstate"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmstate">
+            <column name="stateid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmstate_stateid_pk" unique="true"
+                             uniqueConstraintName="tblmstate_stateid_unq"/>
+            </column>
+
+            <column name="name" type="varchar(250)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="countryid" type="bigint"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+        </createTable>
+    </changeSet>
+    <!--    Create City Master Table-->
+    <changeSet id="VK0000000003" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmcity"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmcity">
+            <column name="cityid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmcity_cityid_pk" unique="true"
+                             uniqueConstraintName="tblmcity_cityid_unq"/>
+            </column>
+            <column name="name" type="varchar(250)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="stateid" type="decimal(20,0)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="countryid" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_delete" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+        </createTable>
+    </changeSet>
+    <!--    Create Pincode Master Table-->
+    <changeSet id="VK0000000004" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmpincode"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmpincode">
+            <column name="pincodeid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmpincode_pincodeid_pk" unique="true"
+                             uniqueConstraintName="tblmpincode_id_unq"/>
+            </column>
+            <column name="pincode" type="varchar(50)">
+                <constraints nullable="false" unique="true"
+                             uniqueConstraintName="mpincode_pincodeId_unq"/>
+            </column>
+            <column name="countryid" type="bigint"></column>
+            <column name="stateid" type="bigint"></column>
+            <column name="cityid" type="bigint"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+        </createTable>
+    </changeSet>
+    <!--    Create Area Master Table-->
+    <changeSet id="VK0000000005" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmarea"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmarea">
+            <column name="areaid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmarea_areaid_pk" unique="true"
+                             uniqueConstraintName="tblmarea_areaid_unq"/>
+            </column>
+            <column name="name" type="varchar(250)"></column>
+            <column name="countryid" type="bigint"></column>
+            <column name="stateid" type="bigint"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="cityid" type="bigint"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="pincodeid" type="bigint"></column>
+            <column name="MVNOID" type="bigint"></column>
+        </createTable>
+    </changeSet>
+    <!--    Create Service Area Master Table-->
+    <changeSet id="VK0000000006" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmservicearea"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmservicearea">
+            <column name="service_area_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmservicearea_service_area_id_pk" unique="true"
+                             uniqueConstraintName="tblmservicearea_service_area_id__unq"/>
+            </column>
+            <column name="name" type="varchar(250)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="latitude" type="varchar(50)"></column>
+            <column name="longitude" type="varchar(50)"></column>
+            <column name="areaid" type="bigint"></column>
+            <column name="cityid" type="bigint"></column>
+        </createTable>
+    </changeSet>
+    <!--    Create Business Unit Master Table-->
+    <changeSet id="VK0000000007" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmbusinessunit"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmbusinessunit">
+            <column name="businessunitid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmbusinessunit_businessunitid_pk" unique="true"
+                             uniqueConstraintName="tblmbusinessunit_businessunitid_unq"/>
+            </column>
+            <column name="buname" type="varchar(250)"></column>
+            <column name="bucode" type="varchar(100)"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="plan_binding_type" type="varchar(50)"></column>
+        </createTable>
+    </changeSet>
+    <!--    Create Branch Master Table-->
+    <changeSet id="VK0000000008" author="Varun kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmbranch"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmbranch">
+            <column name="branchid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmbranch_branchid_pk" unique="true"
+                             uniqueConstraintName="tblmbranch_branchid_unq"/>
+            </column>
+            <column name="name" type="varchar(250)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="branch_code" type="varchar(255)"></column>
+            <column name="revenue_sharing" type="boolean"></column>
+            <column name="sharing_percentage" type="bigint"></column>
+            <column name="dunning_days" type="varchar(255)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+        </createTable>
+    </changeSet>
+
+
+    <!--    Create MVNO Master Table-->
+    <changeSet id="VK0000000009" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmmvno"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmmvno">
+            <column name="MVNOID" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmmvno_mmvno_Id_pk" unique="true"
+                             uniqueConstraintName="tblmmvno_mmvno_Id_unq"/>
+            </column>
+            <column name="NAME" type="varchar(250)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SUFFIX" type="varchar(16)"></column>
+            <column name="description" type="varchar(255)"></column>
+            <column name="EMAIL" type="varchar(255)"></column>
+            <column name="PHONE" type="varchar(255)"></column>
+            <column name="USERNAME" type="varchar(200)"/>
+            <column name="PASSWORD" type="varchar(200)"/>
+            <column name="ADDRESS" type="varchar(255)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="LOGOFILE" type="varchar(255)"></column>
+            <column name="MVNOHEADER" type="varchar(255)"></column>
+            <column name="MVNOFOOTER" type="varchar(255)"></column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="lastmodifiedbystaffid" type="bigint"></column>
+            <column name="is_delete" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="VK0000000010" author="Varun kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblservicearea"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblservicearea">
+            <column name="service_area_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblservicearea_service_area_id_pk" unique="true"
+                             uniqueConstraintName="tblservicearea_service_area_id__unq"/>
+            </column>
+            <column name="name" type="varchar(250)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATEDATE" type="TIMESTAMP"></column>
+            <column name="LASTMODIFIEDDATE" type="TIMESTAMP"></column>
+            <column name="CREATEDBYSTAFFID" type="decimal(20,0)"></column>
+            <column name="LASTMODIFIEDBYSTAFFID" type="decimal(20,0)"></column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="latitude" type="varchar(50)"></column>
+            <column name="longitude" type="varchar(50)"></column>
+            <column name="areaid" type="bigint"></column>
+            <column name="cityid" type="bigint"></column>
+        </createTable>
+
+    </changeSet>
+    <!--    Create Investment Code Master Table-->
+    <changeSet id="VK0000000011" author="Varun Kaumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tbltinvestmentcode"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tbltinvestmentcode">
+            <column name="investmentcode_id" type="bigint">
+                <constraints primaryKey="true" nullable="false" unique="true" primaryKeyName="investmentcode_id"/>
+            </column>
+
+            <column name="iccode" type="varchar(100)"></column>
+            <column name="icname" type="varchar(100)"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0"/>
+            <column name="CREATEDATE" type="TIMESTAMP"/>
+            <column name="LASTMODIFIEDDATE" type="TIMESTAMP"/>
+            <column name="createbyname" type="varchar(100)"/>
+            <column name="updatebyname" type="varchar(100)"/>
+            <column name="CREATEDBYSTAFFID" type="bigint"/>
+            <column name="LASTMODIFIEDBYSTAFFID" type="bigint"/>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="status" type="varchar(50)"></column>
+
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="MVNOID" baseTableName="tbltinvestmentcode"
+                constraintName="tbltinvestmentcode_fk" referencedColumnNames="MVNOID"
+                referencedTableName="tblmmvno"/>
+
+    </changeSet>
+    <!--    Create Sub Business Unit Master Table-->
+    <changeSet id="VK0000000012" author="Varun Kumar">
+        <createTable tableName="tbltsubbusinessunit">
+            <column name="sub_bu_id" type="bigint">
+                <constraints primaryKey="true" nullable="false" unique="true" primaryKeyName="sub_bu_id"/>
+            </column>
+
+            <column name="subbuname" type="varchar(100)"></column>
+            <column name="subbucode" type="varchar(100)"></column>
+            <column name="businessunitid" type="bigint"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0"/>
+            <column name="CREATEDATE" type="TIMESTAMP"/>
+            <column name="LASTMODIFIEDDATE" type="TIMESTAMP"/>
+            <column name="createbyname" type="varchar(100)"/>
+            <column name="updatebyname" type="varchar(100)"/>
+            <column name="CREATEDBYSTAFFID" type="bigint"/>
+            <column name="LASTMODIFIEDBYSTAFFID" type="bigint"/>
+            <column name="MVNOID" type="bigint"></column>
+
+            <column name="status" type="varchar(50)"></column>
+
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="MVNOID" baseTableName="tbltsubbusinessunit"
+                constraintName="tbltsubbusinessunit_MVNOID_fk" referencedColumnNames="MVNOID"
+                referencedTableName="tblmmvno"/>
+
+        <addForeignKeyConstraint
+                baseColumnNames="businessunitid" baseTableName="tbltsubbusinessunit"
+                constraintName="tbltsubbusinessunit_business_unit_id_fk" referencedColumnNames="businessunitid"
+                referencedTableName="tblmbusinessunit"/>
+
+    </changeSet>
+    <changeSet id="VK0000000013" author="Varun Kumar">
+        <createTable tableName="tblmbankmanagement">
+            <column name="bankid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="mbankmanagement_bankid_pk" unique="true"
+                             uniqueConstraintName="mbankmanagement_bankid_unq"/>
+            </column>
+            <column name="bankname" type="varchar(100)"></column>
+            <column name="accountnum" type="varchar(100)"></column>
+            <column name="ifsccode" type="varchar(100)"></column>
+            <column name="bankholdername" type="varchar(100)"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdbystaffid" type="decimal(20,0)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lastmodifiedbystaffid" type="decimal(20,0)"></column>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="bank_code" type="varchar(255)"></column>
+            <column name="banktype" type="varchar(100)"></column>
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="MVNOID" baseTableName="tblmbankmanagement"
+                constraintName="tblmbankmanagement_ibfk_1" referencedColumnNames="MVNOID"
+                referencedTableName="tblmmvno"/>
+    </changeSet>
+    <!--    Create Branch Master Table-->
+    <changeSet id="VK0000000014" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmbranch"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmbranch">
+            <column name="branchid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmbranch_branchid_pk" unique="true"
+                             uniqueConstraintName="tblmbranch_branchid_unq"/>
+            </column>
+            <column name="name" type="varchar(250)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdbystaffid" type="bigint"></column>
+            <column name="branch_code" type="varchar(255)"></column>
+            <column name="revenue_sharing" type="boolean"></column>
+            <column name="sharing_percentage" type="bigint"></column>
+            <column name="dunning_days" type="varchar(255)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+        </createTable>
+    </changeSet>
+    <changeSet id="VK0000000015" author="Varun Kumar">
+        <createTable tableName="tblmregion">
+            <column name="region_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             unique="true" uniqueConstraintName="region_unq"
+                             primaryKeyName="region_id"/>
+            </column>
+            <column name="rname" type="varchar(100)"></column>
+            <column name="is_deleted" type="boolean" defaultValue="0">
+            </column>
+            <column name="createdbystaffid" type="decimal(20,0)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifiedbystaffid" type="decimal(20,0)"></column>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="MVNOID" baseTableName="tblmregion"
+                constraintName="tblmregion_MVNOID_fk" referencedColumnNames="MVNOID"
+                referencedTableName="tblmmvno"/>
+
+
+    </changeSet>
+    <changeSet id="VK0000000016" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmbusinessverticals"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmbusinessverticals">
+            <column name="bu_verticals_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             unique="true" uniqueConstraintName="bu_verticals_unq"
+                             primaryKeyName="bu_verticals_id"/>
+            </column>
+            <column name="vname" type="varchar(100)"></column>
+            <column name="is_deleted" type="boolean" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdbystaffid" type="decimal(20,0)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lastmodifiedbystaffid" type="decimal(20,0)"></column>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="MVNOID" baseTableName="tblmbusinessverticals"
+                constraintName="tblmbusinessverticals_ibfk_1"
+                referencedColumnNames="MVNOID" referencedTableName="tblmmvno"/>
+    </changeSet>
+    <changeSet id="VK0000000017" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmsubbusinessvertical"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmsubbusinessvertical">
+            <column name="sbvid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             unique="true" uniqueConstraintName="sbvid_unq"
+                             primaryKeyName="sbvid"/>
+            </column>
+            <column name="sbvname" type="varchar(100)"></column>
+            <column name="bu_verticals_id" type="bigint"></column>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdbystaffid" type="decimal(20,0)"></column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lastmodifiedbystaffid" type="decimal(20,0)"></column>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="status" type="varchar(100)"></column>
+            <column name="MVNOID" type="bigint"></column>
+        </createTable>
+        <addForeignKeyConstraint
+                baseColumnNames="bu_verticals_id" baseTableName="tblmsubbusinessvertical"
+                constraintName="subbusinessvertical_ibfk_1" referencedColumnNames="bu_verticals_id"
+                referencedTableName="tblmbusinessverticals"/>
+    </changeSet>
+    <changeSet id="VK0000000018" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmdepartment"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmdepartment">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             unique="true" primaryKeyName="tblmdepartment_pk"/>
+            </column>
+            <column name="name" type="varchar(100)"/>
+            <column name="status" type="varchar(100)"/>
+            <column name="is_delete" type="tinyint(1)"/>
+            <column name="createdbystaffid" type="decimal(20,0)"/>
+            <column name="createdate" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="lastmodifiedbystaffid" type="decimal(20,0)"/>
+            <column name="lastmodifieddate" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="createbyname" type="varchar(100)"/>
+            <column name="updatebyname" type="varchar(100)"/>
+            <column name="mvnoid" type="bigint"/>
+        </createTable>
+        <modifySql>
+            <append value="ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"/>
+        </modifySql>
+    </changeSet>
+    <!--    Insert Default Data in MVNO Master Table-->
+    <changeSet id="VK0000000019" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblmmvno WHERE MVNOID=2;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblmmvno">
+            <column name="MVNOID" value="2"/>
+            <column name="NAME" value="admin"/>
+            <column name="SUFFIX" value="DEF"/>
+            <column name="description" value="Default MVNO"/>
+            <column name="EMAIL" value="admin@default.com"/>
+            <column name="PHONE" value="1234567890"/>
+            <column name="ADDRESS" value="INDIA"/>
+            <column name="status" value="Active"/>
+            <column name="LOGOFILE" value="NULL"/>
+            <column name="MVNOHEADER" value="NULL"/>
+            <column name="MVNOFOOTER" value="NULL"/>
+            <column name="CREATEDATE" value="2021-10-03 18:53:46"/>
+            <column name="LASTMODIFIEDDATE" value="2021-10-03 18:53:46"/>
+        </insert>
+    </changeSet>
+    <changeSet id="VK0000000099" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblstaffuser"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblstaffuser">
+            <column name="staffid" type="bigint">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="tblstaffuser_staffid_pk" unique="true"
+                             uniqueConstraintName="tblstaffuser_staffid_unq"/>
+            </column>
+            <column name="username" type="varchar(100)"></column>
+            <column name="password" type="varchar(500)"></column>
+            <column name="firstname" type="varchar(100)"></column>
+            <column name="lastname" type="varchar(100)"></column>
+            <column name="email" type="varchar(100)"></column>
+            <column name="phone" type="varchar(20)"></column>
+            <column name="failcount" type="int"></column>
+            <column name="sstatus" type="varchar(100)"></column>
+            <column name="last_login_time" type="TIMESTAMP"></column>
+            <column name="partnerid" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="oldpassword1" type="varchar(100)"></column>
+            <column name="oldpassword2" type="varchar(100)"></column>
+            <column name="oldpassword3" type="varchar(100)"></column>
+            <column name="is_delete" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="country_code" type="varchar(10)"/>
+            <column name="lcoid" type="bigint"></column>
+            <column name="hrms_id" type="varchar(50)"/>
+            <column name="profile_image" type="LONGBLOB"/>
+            <column name="otp" type="varchar(10)"></column>
+            <column name="otpvalidate" type="TIMESTAMP"></column>
+            <column name="sysstaff" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="service_area_id" type="bigint"/>
+            <column name="parent_staff_id" type="bigint"/>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="businessunitid" type="bigint"/>
+            <column name="branchid" type="bigint"></column>
+            <column name="total_collected" type="decimal(20,4)"/>
+            <column name="total_transferred" type="decimal(20,4)"/>
+            <column name="available_amount" type="decimal(20,4)"/>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="CREATEDBYSTAFFID" type="decimal(20,0)"
+                    defaultValue="1">
+            </column>
+            <column name="LASTMODIFIEDBYSTAFFID" type="decimal(20,0)"
+                    defaultValue="1">
+            </column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP"></column>
+            <column name="department" type="varchar(100)"/>
+        </createTable>
+        <!--        <addAutoIncrement tableName="tblstaffuser"-->
+        <!--                          columnName="staffid" columnDataType="bigint" startWith="1"-->
+        <!--                          incrementBy="1"/>-->
+    </changeSet>
+    <changeSet id="VK00000000100" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*)
+                FROM tblstaffuser WHERE staffid=2;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblstaffuser">
+            <column name="staffid" value="2"/>
+            <column name="username" value="admin"/>
+            <column name="password" value="$2a$10$vZnz0KJY7052BllpxqHNPuEyfszEk6ZkZdgntxTgm8FvvMaxHX4oO"/>
+            <column name="firstname" value="admin"/>
+            <column name="lastname" value="admin"/>
+            <column name="email" value="admin@admin.com"/>
+            <column name="phone" value="9999999999"/>
+            <column name="failcount" value="0"/>
+            <column name="sstatus" value="ACTIVE"/>
+            <column name="last_login_time" value="NULL"/>
+            <column name="partnerid" value="1"/>
+            <column name="oldpassword1" value="NULL"/>
+            <column name="oldpassword2" value="NULL"/>
+            <column name="oldpassword3" value="NULL"/>
+            <column name="is_delete" value="0"/>
+            <column name="otp" value="NULL"/>
+            <column name="otpvalidate" value="NULL"/>
+            <column name="sysstaff" value="1"/>
+            <column name="createbyname" value="admin admin"/>
+            <column name="updatebyname" value="admin admin"/>
+            <column name="CREATEDBYSTAFFID" value="1"/>
+            <column name="LASTMODIFIEDBYSTAFFID" value="1"/>
+            <column name="createdate" value="2021-10-03 18:53:48"/>
+            <column name="MVNOID" value="2"/>
+            <column name="lastmodifieddate" value="2021-10-03 18:53:48"/>
+        </insert>
+    </changeSet>
+    <changeSet id="VK00000000101" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*)
+                FROM tblstaffuser WHERE staffid=1;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblstaffuser">
+            <column name="staffid" value="1"></column>
+            <column name="username" value="superadmin"/>
+            <column name="password" value="$2a$10$.ICxzN70ViqoPCIgC/POSOkxYJG8UjvcPv13oUnzqWGbKvEEJEL0K"/>
+            <column name="firstname" value="superadmin"/>
+            <column name="lastname" value="superadmin"/>
+            <column name="email" value="superadmin@superadmin.com"/>
+            <column name="phone" value="9999999999"/>
+            <column name="MVNOID" value="1"/>
+            <column name="failcount" value="0"/>
+            <column name="sstatus" value="ACTIVE"/>
+            <column name="last_login_time" value="NULL"/>
+            <column name="partnerid" value="1"/>
+            <column name="oldpassword1" value="NULL"/>
+            <column name="oldpassword2" value="NULL"/>
+            <column name="oldpassword3" value="NULL"/>
+            <column name="is_delete" value="0"/>
+            <column name="otp" value="NULL"/>
+            <column name="otpvalidate" value="NULL"/>
+            <column name="sysstaff" value="1"/>
+            <column name="createbyname" value="admin admin"/>
+            <column name="updatebyname" value="admin admin"/>
+            <column name="CREATEDBYSTAFFID" value="1"/>
+            <column name="LASTMODIFIEDBYSTAFFID" value="1"/>
+            <column name="createdate" value="2021-10-03 18:53:48"/>
+            <column name="lastmodifieddate" value="2021-10-03 18:53:48"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="VK00000000102" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*)
+                FROM tblstaffuser WHERE staffid=9;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblstaffuser">
+            <column name="staffid" value="9"></column>
+            <column name="username" value="pguser"></column>
+            <column name="password" value="$2a$10$vZnz0KJY7052BllpxqHNPuEyfszEk6ZkZdgntxTgm8FvvMaxHX4oO"></column>
+            <column name="firstname" value="PG"></column>
+            <column name="lastname" value="USER"></column>
+            <column name="email" value="pguser@gmail.com"></column>
+            <column name="phone" value="9876543210"></column>
+            <column name="failcount" value="NULL"></column>
+            <column name="sstatus" value="Active"></column>
+            <column name="last_login_time" value="NULL"></column>
+            <column name="partnerid" value="1"></column>
+            <column name="oldpassword1" value="NULL"></column>
+            <column name="oldpassword2" value="NULL"></column>
+            <column name="oldpassword3" value="NULL"></column>
+            <column name="is_delete" value="0"></column>
+            <column name="otp" value="NULL"></column>
+            <column name="otpvalidate" value="NULL"></column>
+            <column name="sysstaff" value="1"></column>
+            <column name="createbyname" value="admin admin"></column>
+            <column name="updatebyname" value="admin admin"></column>
+            <column name="CREATEDBYSTAFFID" value="1"></column>
+            <column name="LASTMODIFIEDBYSTAFFID" value="1"></column>
+            <column name="MVNOID" value="2"/>
+            <column name="createdate" value="2021-10-03 18:53:48"></column>
+            <column name="lastmodifieddate" value="2021-10-03 18:53:48"></column>
+        </insert>
+    </changeSet>
+
+    <changeSet id="VK00000000103" author="Varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="TBLTSTAFFUSERRECEIPTMAPPING"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="TBLTSTAFFUSERRECEIPTMAPPING">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true"
+                             primaryKeyName="tblstaffuser_id_pk"/>
+            </column>
+            <column name="prefix" type="varchar(100)"/>
+            <column name="toreceiptnumber" type="bigint"/>
+            <column name="fromreceiptnumber" type="bigint"></column>
+            <column name="is_deleted" type="tinyint(1)"></column>
+            <column name="staffmapping_id" type="bigint"></column>
+            <column name="CREATEDATE" type="TIMESTAMP"/>
+            <column name="LASTMODIFIEDDATE" type="TIMESTAMP"/>
+            <column name="createbyname" type="varchar(100)"/>
+            <column name="updatebyname" type="varchar(100)"/>
+            <column name="CREATEDBYSTAFFID" type="bigint"/>
+            <column name="LASTMODIFIEDBYSTAFFID" type="bigint"/>
+            <column name="is_active" type="tinyint(1)"></column>
+
+        </createTable>
+        <!--        <addAutoIncrement tableName="TBLTSTAFFUSERRECEIPTMAPPING"-->
+        <!--                          columnName="id" columnDataType="bigint" startWith="1" incrementBy="1"/>-->
+        <!--        <addForeignKeyConstraint-->
+        <!--                baseColumnNames="staffmapping_id" baseTableName="TBLTSTAFFUSERRECEIPTMAPPING"-->
+        <!--                constraintName="TBLTSTAFFUSERRECEIPTMAPPING_id_fk"-->
+        <!--                referencedColumnNames="staffid"-->
+        <!--                referencedTableName="tblstaffuser"/>-->
+    </changeSet>
+    <changeSet id="VK00000000104" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblroles"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblroles">
+            <column name="roleid" type="bigint">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="tblroles_roleid_pk" unique="true"
+                             uniqueConstraintName="tblroles_roleid_unq"/>
+            </column>
+            <column name="rolename" type="varchar(50)"></column>
+            <column name="rstatus" type="varchar(50)"></column>
+            <column name="is_delete" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sysrole" type="tinyint(1)" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+            <column name="CREATEDBYSTAFFID" type="decimal(20,0)"
+                    defaultValue="1">
+
+            </column>
+            <column name="LASTMODIFIEDBYSTAFFID" type="decimal(20,0)"
+                    defaultValue="1">
+
+            </column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+
+            </column>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP"></column>
+            <column name="MVNOID" type="bigint"></column>
+            <column name="lcoid" type="bigint"></column>
+        </createTable>
+        <!--        <addAutoIncrement tableName="tblroles"-->
+        <!--                          columnName="roleid" columnDataType="bigint" startWith="1"-->
+        <!--                          incrementBy="1"/>-->
+    </changeSet>
+    <changeSet id="VK00000000105" author="Varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblstaffrolerel"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblstaffrolerel">
+            <column name="staffrolerelid" type="bigint">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="staffrolerel_staffrolerelid_pk" unique="true"
+                             uniqueConstraintName="staffrolerel_staffrolerelid_unq"/>
+            </column>
+            <column name="staffid" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="roleid" type="int">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+        <addAutoIncrement tableName="tblstaffrolerel"
+                          columnName="staffrolerelid" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+
+    </changeSet>
+
+
+    <changeSet id="VK00000000108" author="Varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblaclentry"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblaclentry">
+            <column name="aclid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             unique="true" uniqueConstraintName="aclentry_aclid_unq"
+                             primaryKeyName="aclentry_aclid_pk"/>
+            </column>
+            <column name="classid" type="bigint"></column>
+            <column name="roleid" type="bigint"></column>
+            <column name="permit" type="int"></column>
+        </createTable>
+        <!--        <addAutoIncrement tableName="tblaclentry"-->
+        <!--                          columnName="aclid" columnDataType="bigint" startWith="1"-->
+        <!--                          incrementBy="1"/>-->
+    </changeSet>
+    <changeSet id="VK00000000109" author="Varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblaclclass"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblaclclass">
+            <column name="classid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="acctprofile_acctprofileid_pk"/>
+            </column>
+            <column name="classname" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dispname" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="disporder" type="int"></column>
+            <column name="operallid" type="bigint"></column>
+        </createTable>
+    </changeSet>
+
+
+    <!--    Create ACL Menu Master Table-->
+    <changeSet id="VK00000000110" author="Varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblaclmenus"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblaclmenus">
+            <column name="menuid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="aclentry_aclid_pk"/>
+            </column>
+            <column name="name" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dispname" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="classid" type="bigint"></column>
+            <column name="parentid" type="bigint"></column>
+        </createTable>
+    </changeSet>
+
+    <!--    Create ACL Operation Master Table-->
+    <changeSet id="VK00000000111" author="varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblacloperations"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblacloperations">
+            <column name="opid" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="acloperations_opid_pk" unique="true"
+                             uniqueConstraintName="acloperations_opid_unq"/>
+            </column>
+            <column name="opname" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="classid" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addAutoIncrement tableName="tblacloperations"
+                          columnName="opid" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+    </changeSet>
+
+    <changeSet id="VK00000000138" author="Varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblcommonlist"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblcommonlist">
+            <column name="list_item_id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="commonlist_list_item_id_pk" unique="true"
+                             uniqueConstraintName="commonlist_list_item_id_unq"/>
+            </column>
+            <column name="list_text" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="list_value" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="list_type" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(15)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="MVNOID" type="bigint">
+            </column>
+        </createTable>
+        <addAutoIncrement tableName="tblcommonlist"
+                          columnName="list_item_id" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+    </changeSet>
+    <changeSet id="VK00000000139" author="Varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="tblcommonlist"/>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="POS Machine-HBL"/>
+            <column name="list_value" value="2242300"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="POS Machine-MBL"/>
+            <column name="list_value" value="2242300"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="POS Machine-NABIL"/>
+            <column name="list_value" value="2242300"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="POS Machine-NIBL"/>
+            <column name="list_value" value="2242300"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="VAT receivable"/>
+            <column name="list_value" value="2262400"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="TDS"/>
+            <column name="list_value" value="2265300"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="ABBS"/>
+            <column name="list_value" value="9382100"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cash Adjustment"/>
+            <column name="list_value" value="2243200"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Non-Cash Adjustment"/>
+            <column name="list_value" value="2243200"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="OPG Adjustment"/>
+            <column name="list_value" value="2243200"/>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"/>
+            <column name="status" value="Active"/>
+            <column name="mvnoid" value="2"/>
+        </insert>
+    </changeSet>
+    <changeSet id="VK00000000140" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist WHERE list_type = "PAYMENT_MODE_LEDGER_ID";
+            </sqlCheck>
+        </preConditions>
+
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cash in Hand"></column>
+            <column name="list_value" value="2222100"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cash In transit"></column>
+            <column name="list_value" value="2223100"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cheque In Hand"></column>
+            <column name="list_value" value="2223200"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="ESEWA"></column>
+            <column name="list_value" value="2242100"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="I/Pay"></column>
+            <column name="list_value" value="2242200"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="POS Machine"></column>
+            <column name="list_value" value="2242300"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="SCT Npay"></column>
+            <column name="list_value" value="2242350"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="NIBL Online"></column>
+            <column name="list_value" value="2242400"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Mobile APP Payment"></column>
+            <column name="list_value" value="2242450"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Khalti App"></column>
+            <column name="list_value" value="2242700"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Continental Marketing Pvt. Ltd."></column>
+            <column name="list_value" value="2242800"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="ENET payment"></column>
+            <column name="list_value" value="2242900"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Harati"></column>
+            <column name="list_value" value="2242910"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="FonePay"></column>
+            <column name="list_value" value="2242912"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="IME Pay"></column>
+            <column name="list_value" value="2242913"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Esewa-Online"></column>
+            <column name="list_value" value="2242914"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Connect IPS"></column>
+            <column name="list_value" value="2242915"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Connect IPS-Online"></column>
+            <column name="list_value" value="2242916"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Card-Online"></column>
+            <column name="list_value" value="2242917"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Epay"></column>
+            <column name="list_value" value="2242918"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Paypoint"></column>
+            <column name="list_value" value="2242919"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Laxmi QR Code"></column>
+            <column name="list_value" value="2242920"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Prabhu Pay"></column>
+            <column name="list_value" value="2242921"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="OHO Movies Receivable"></column>
+            <column name="list_value" value="2242922"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Other Adjustment cash adjustment/non-cash adjustment"></column>
+            <column name="list_value" value="2243200"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Subscription Refund Adjustment"></column>
+            <column name="list_value" value="2243300"></column>
+            <column name="list_type" value="PAYMENT_MODE_LEDGER_ID"></column>
+            <column name="status" value="Active"></column>
+            <column name="mvnoid" value="2"/>
+        </insert>
+
+    </changeSet>
+    <changeSet id="AN0000000001" author="Kalp Shah">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE list_type='CASH' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cash in Hand"/>
+            <column name="list_value" value="Cash_In_Hand"/>
+            <column name="list_type" value="CASH"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cash In transit"/>
+            <column name="list_value" value="Cash_In_transit"/>
+            <column name="list_type" value="CASH"/>
+            <column name="status" value="Active"/>
+        </insert>
+    </changeSet>
+
+
+    <!--    Insert Default Data in Country Master Table-->
+    <changeSet id="SM0000000001" author="Srushti Maiyani">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*)
+                FROM tblmcountry WHERE NAME="Nepal";
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblmcountry">
+            <column name="countryid" value="1"></column>
+            <column name="name" value="Nepal"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+            <column name="is_delete" value="0"></column>
+        </insert>
+    </changeSet>
+    <!--    Instert Default Data in State Master Table-->
+    <changeSet id="SM0000000002" author="Srushti Maiyani">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*)
+                FROM tblmstate WHERE NAME="Bagmati";
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblmstate">
+            <column name="stateid" value="1"></column>
+            <column name="name" value="Bagmati"></column>
+            <column name="countryid" valueNumeric="(select countryid from tblmcountry where name = 'Nepal')"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+            <column name="is_deleted" value="0"></column>
+        </insert>
+    </changeSet>
+    <!--    Insert Default Data in City Master Table-->
+    <changeSet id="SM0000000003" author="Srushti Maiyani">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*)
+                FROM tblmcity WHERE NAME="Kathmandu";
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblmcity">
+            <column name="cityid" value="1"></column>
+            <column name="name" value="Kathmandu"></column>
+            <column name="countryid" valueNumeric="(select countryid from tblmcountry where name = 'Nepal')"></column>
+            <column name="stateid" valueNumeric="(select stateid from tblmstate where name = 'Bagmati')"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+            <column name="is_delete" value="0"></column>
+        </insert>
+    </changeSet>
+
+    <!--    Insert Default Data in Pincode Master Table-->
+    <changeSet id="SM0000000004" author="Srushti Maiyani">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblmpincode WHERE pincode="Kathmandu";
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblmpincode">
+            <column name="pincodeid" value="1"></column>
+            <column name="pincode" value="Kathmandu"></column>
+            <column name="countryid" valueNumeric="(select countryid from tblmcountry where name = 'Nepal')"></column>
+            <column name="stateid" valueNumeric="(select stateid from tblmstate where name = 'Bagmati')"></column>
+            <column name="cityid" valueNumeric="(select cityid from tblmcity where name = 'Kathmandu')"></column>
+            <column name="status" value="Inactive"></column>
+            <column name="MVNOID" value="1"></column>
+            <column name="is_deleted" value="1"></column>
+        </insert>
+    </changeSet>
+    <!--    Insert Default Data in Area Master Table-->
+    <changeSet id="SM0000000005" author="Srushti Maiyani">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblmarea WHERE name="subisu";
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblmarea">
+            <column name="areaid" value="1"></column>
+            <column name="name" value="subisu"></column>
+            <column name="countryid" valueNumeric="(select countryid from tblmcountry where name = 'Nepal')"></column>
+            <column name="stateid" valueNumeric="(select stateid from tblmstate where name = 'Bagmati')"></column>
+            <column name="cityid" valueNumeric="(select cityid from tblmcity where name = 'Kathmandu')"></column>
+            <column name="pincodeid"
+                    valueNumeric="(select pincodeid from tblmpincode where pincode = 'Kathmandu')"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="1"></column>
+            <column name="is_deleted" value="0"></column>
+        </insert>
+    </changeSet>
+    <!--    Insert Default Data in Service Area Master Table-->
+    <changeSet id="SM0000000006" author="Srushti Maiyani">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblservicearea WHERE name="subisu";
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblservicearea">
+            <column name="service_area_id" value="1"></column>
+            <column name="name" value="subisu"></column>
+            <column name="status" value="Active"></column>
+            <column name="is_deleted" value="0"></column>
+            <column name="latitude" value="null"></column>
+            <column name="longitude" value="null"></column>
+            <column name="MVNOID" value="2"></column>
+            <column name="areaid" value="1"></column>
+        </insert>
+    </changeSet>
+
+
+    <changeSet id="VM0000000001" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'Online' and list_type='paymentMode' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Online"></column>
+            <column name="list_value" value="Online"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+        </insert>
+
+    </changeSet>
+
+    <changeSet id="VM0000000002" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE list_type='ONLINE' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Esewa"/>
+            <column name="list_value" value="ESEWA"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="I Pay"/>
+            <column name="list_value" value="IPAY"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="khalti"/>
+            <column name="list_value" value="KHALTI"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Fone Pay"/>
+            <column name="list_value" value="FONE_PAY"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Ime Pay"/>
+            <column name="list_value" value="IMWPAY"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Epay"/>
+            <column name="list_value" value="E_PAY"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Paypoint"/>
+            <column name="list_value" value="PAYPOINT"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Prabhu Pay"/>
+            <column name="list_value" value="Prabhu_Pay"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="SCT Npay"/>
+            <column name="list_value" value="SCTNpay"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="NIBL"/>
+            <column name="list_value" value="NIBL"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Npay"/>
+            <column name="list_value" value="Npay"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="ENET"/>
+            <column name="list_value" value="ENET"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Harati"/>
+            <column name="list_value" value="Harati"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Connect IPS"/>
+            <column name="list_value" value="ConnectIPS"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Connect IPS Online"/>
+            <column name="list_value" value="Connect_IPS_Online"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Card Online HBL"/>
+            <column name="list_value" value="Card_Online_HBL"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="VM0000000003" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'Cheque' and list_type='paymentMode' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cheque"></column>
+            <column name="list_value" value="Cheque"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+        </insert>
+
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cheque In Hand"/>
+            <column name="list_value" value="Cheque_In_Hand"/>
+            <column name="list_type" value="CHEQUE"/>
+            <column name="status" value="Active"/>
+        </insert>
+
+    </changeSet>
+
+    <changeSet id="VM0000000004" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'NEFT_RTGS' and list_type='paymentMode' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="NEFT/RTGS"></column>
+            <column name="list_value" value="NEFT_RTGS"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+        </insert>
+
+    </changeSet>
+    <changeSet id="VM0000000005" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'TDS' and list_type='paymentMode' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="TDS"></column>
+            <column name="list_value" value="TDS"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Advance Tax"/>
+            <column name="list_value" value="Advance_Tax"/>
+            <column name="list_type" value="TDS"/>
+            <column name="status" value="Active"/>
+        </insert>
+
+    </changeSet>
+    <changeSet id="VM0000000006" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'barter' and list_type='paymentMode' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="barter"></column>
+            <column name="list_value" value="barter"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+
+    </changeSet>
+    <changeSet id="VM0000000007" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'Direct Deposit' and list_type='paymentMode' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Direct Deposit"></column>
+            <column name="list_value" value="Direct Deposit"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+
+    </changeSet>
+
+    <changeSet id="VM0000000008" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'VAT Receiveable' and list_type='paymentMode'
+                ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="VAT Receiveable"></column>
+            <column name="list_value" value="VAT Receiveable"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+
+    </changeSet>
+
+    <changeSet id="VM0000000009" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'POS Adjustmnet' and list_type='paymentMode' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="POS Adjustmnet"></column>
+            <column name="list_value" value="POS Adjustmnet"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="HBL"></column>
+            <column name="list_value" value="POS_Machine_HBL"></column>
+            <column name="list_type" value="POS"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="NIBL"></column>
+            <column name="list_value" value="POS_Machine_NIBL"></column>
+            <column name="list_type" value="POS"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="MBL"></column>
+            <column name="list_value" value="POS_Machine_MBL"></column>
+            <column name="list_type" value="POS"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="NABIL"></column>
+            <column name="list_value" value="POS_Machine_NABIL"></column>
+            <column name="list_type" value="POS"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+
+    </changeSet>
+    <changeSet id="VM00000000010" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_value = 'OPG Adjustment' and list_type='paymentMode' ;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="OPG Adjustment"></column>
+            <column name="list_value" value="OPG Adjustment"></column>
+            <column name="list_type" value="paymentMode"></column>
+            <column name="status" value="Active"></column>
+            <column name="MVNOID" value="2"></column>
+        </insert>
+
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Card Online HBL"/>
+            <column name="list_value" value="Card_Online_HBL"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Connect IPS Online"/>
+            <column name="list_value" value="Connect_IPS_Online"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Connect IPS"/>
+            <column name="list_value" value="ConnectIPS"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Harati"/>
+            <column name="list_value" value="Harati"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Npay"/>
+            <column name="list_value" value="Npay"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="ENET"/>
+            <column name="list_value" value="ENET"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="SCT Npay"/>
+            <column name="list_value" value="SCTNpay"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Laxmi QR Code"/>
+            <column name="list_value" value="Laxmi_QR_Code"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Esewa"/>
+            <column name="list_value" value="ESEWA"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="I Pay"/>
+            <column name="list_value" value="IPAY"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="khalti"/>
+            <column name="list_value" value="KHALTI"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Fone Pay"/>
+            <column name="list_value" value="FONE_PAY"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Ime Pay"/>
+            <column name="list_value" value="IMWPAY"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Epay"/>
+            <column name="list_value" value="E_PAY"/>
+            <column name="list_type" value="ONLINE"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Paypoint"/>
+            <column name="list_value" value="PAYPOINT"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Prabhu Pay"/>
+            <column name="list_value" value="Prabhu_Pay"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="NIBL"/>
+            <column name="list_value" value="NIBL"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+        </insert>
+
+    </changeSet>
+    <changeSet id="VM00000000011" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_text = 'ABBS' AND t.list_type = 'paymentMode';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="ABBS"/>
+            <column name="list_value" value="ABBS"/>
+            <column name="list_type" value="paymentMode"/>
+            <column name="status" value="Active"/>
+            <column name="MVNOID" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Bank Charge ABBS"/>
+            <column name="list_value" value="Bank_Charge_ABBS"/>
+            <column name="list_type" value="ABBS"/>
+            <column name="status" value="Active"/>
+        </insert>
+    </changeSet>
+    <changeSet id="VM00000000012" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist t WHERE t.list_text = 'Other Adjustment' AND t.list_type =
+                'paymentMode';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Other Adjustment"/>
+            <column name="list_value" value="OTHERADJUSTMENT"/>
+            <column name="list_type" value="paymentMode"/>
+            <column name="status" value="Active"/>
+            <column name="MVNOID" value="2"/>
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Cash Adjustment"/>
+            <column name="list_value" value="Cash_Adjustment"/>
+            <column name="list_type" value="OTHERADJUSTMENT"/>
+            <column name="status" value="Active"/>
+            <column name="MVNOID" value="2"/>
+
+        </insert>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value=" Non-Cash Adjustment"/>
+            <column name="list_value" value=" Non-Cash_Adjustment"/>
+            <column name="list_type" value="OTHERADJUSTMENT"/>
+            <column name="status" value="Active"/>
+            <column name="MVNOID" value="2"/>
+
+        </insert>
+
+    </changeSet>
+
+
+    <changeSet id="VM00000000013" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="tblmsubbusinessvertical"/>
+        </preConditions>
+        <dropTable tableName="tblmsubbusinessvertical"/>
+    </changeSet>
+    <changeSet id="VM00000000014" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="tblmbusinessverticals"/>
+        </preConditions>
+        <dropTable tableName="tblmbusinessverticals"/>
+    </changeSet>
+    <changeSet id="VM00000000015" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="tblmregion"/>
+        </preConditions>
+        <dropTable tableName="tblmregion"/>
+    </changeSet>
+    <changeSet id="VM00000000016" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="tbltinvestmentcode"/>
+        </preConditions>
+        <dropTable tableName="tbltinvestmentcode"/>
+    </changeSet>
+
+    <!--    Create Branch Service Area Relational Table-->
+    <changeSet id="PT0000000001" author="Payal Thummar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tbltbranchservicearearel"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tbltbranchservicearearel">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tbltbranchservicearearel_id_pk" unique="true"
+                             uniqueConstraintName="tbltbranchservicearearel_id_uni"/>
+            </column>
+            <column name="branchid" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="servicearea_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lastmodified_on" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createdbystaffid" type="bigint"/>
+            <column name="lastmodifiedbystaffid" type="bigint"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+            </column>
+            <column name="createbyname" type="varchar(100)"/>
+            <column name="updatebyname" type="varchar(100)"/>
+        </createTable>
+    </changeSet>
+
+    <!--    Create Auto Increment for Branch Service Area Mapping Table-->
+    <changeSet id="PT0000000002" author="Payal Thummar">
+        <addAutoIncrement tableName="tbltbranchservicearearel"
+                          columnName="id" columnDataType="bigint" startWith="1" incrementBy="1"/>
+    </changeSet>
+
+    <!--    Create Branch Service Mapping Table-->
+    <changeSet id="PT0000000003" author="Payal Thummar">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tbltbranchservicemapping"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tbltbranchservicemapping">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="tbltbranchservicemapping_id_pk"
+                             unique="true"
+                             uniqueConstraintName="tbltbranchservicemapping_id_unq"/>
+            </column>
+            <column name="branch_mapping_id" type="bigint"/>
+            <column name="serviceid" type="bigint"/>
+            <column name="revenue_share_percentage" type="double"/>
+            <column name="is_deleted" type="tinyint(1)" defaultValue="0"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="SM0000000007" author="Srushti Maiyani">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="tbltsubbusinessunit"/>
+        </preConditions>
+        <dropTable tableName="tbltsubbusinessunit"/>
+    </changeSet>
+    <changeSet id="KS0000000001" author="Kalp Shah">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM tblmcountry t WHERE t.name = 'Nepal' AND t.MVNOID = '2';
+            </sqlCheck>
+        </preConditions>
+        <update tableName="tblmcountry">
+            <column name="is_delete" value="0"/>
+            <column name="status" value="Active"/>
+        </update>
+    </changeSet>
+    <changeSet id="KS0000000002" author="Kalp Shah">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM tblmpincode t WHERE t.pincode = 'Kathmandu' AND t.MVNOID = '2';
+            </sqlCheck>
+        </preConditions>
+        <update tableName="tblmpincode">
+            <column name="is_deleted" value="0"/>
+            <column name="status" value="Active"/>
+        </update>
+    </changeSet>
+
+    <changeSet id="SM0000000008" author="Srushti Maiyani">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="2">
+                SELECT COUNT(*) FROM tblcommonlist t where list_value ='E_PAY' and list_type ='ONLINE' and status =
+                'Active';
+            </sqlCheck>
+        </preConditions>
+        <update tableName="tblcommonlist">
+            <column name="list_text" value="Epay"/>
+            <column name="list_value" value="E_PAY"/>
+            <column name="list_type" value="OPG Adjustment"/>
+            <column name="status" value="Active"/>
+            <where>list_value = 'E_PAY' and list_type = 'ONLINE' order by list_item_id desc limit 1</where>
+        </update>
+    </changeSet>
+    <changeSet id="KS0000000004" author="Kalp Shah">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM tblmservicearea t WHERE t.name = 'subisu' AND t.MVNOID = '2';
+            </sqlCheck>
+        </preConditions>
+        <update tableName="tblmservicearea">
+            <column name="cityid" value="1"/>
+        </update>
+    </changeSet>
+    <changeSet id="KS0000000005" author="Kalp Shah">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM tblmpincode t WHERE t.pincode = 'Kathmandu' AND t.MVNOID = '2';
+            </sqlCheck>
+        </preConditions>
+        <update tableName="tblmpincode">
+            <column name="MVNOID" value="2"/>
+            <where>pincode = 'Kathmandu'</where>
+        </update>
+    </changeSet>
+
+    <changeSet id="300120210501" author="Payal Thummar">
+        <createTable tableName="tblmbatchpayment">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tblmpaymentbatch_batchid_pk" unique="true"
+                             uniqueConstraintName="tblmbatchpayment_batchid_unq"/>
+            </column>
+            <column name="batchname" type="varchar(100)"/>
+            <column name="createdby" type="varchar(100)"/>
+            <column name="is_deleted" type="boolean"/>
+            <column name="status" type="varchar(50)"/>
+        </createTable>
+        <addAutoIncrement tableName="tblmbatchpayment"
+                          columnName="id" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+    </changeSet>
+
+    <changeSet id="300120210502" author="Payal Thummar">
+        <createTable tableName="tbltbatchpaymentmapping">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tbltbatchpaymentmapping_id_pk" unique="true"
+                             uniqueConstraintName="tbltbatchpaymentmapping_id_unq"/>
+            </column>
+            <column name="batch_id" type="bigint"/>
+            <column name="credit_doc_id" type="bigint"/>
+            <column name="is_deleted" type="boolean"/>
+        </createTable>
+        <addAutoIncrement tableName="tbltbatchpaymentmapping"
+                          columnName="id" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+    </changeSet>
+    <changeSet id="300120210601" author="Payal Thummar">
+        <addColumn tableName="tblmbatchpayment">
+            <column name="BUID" type="bigint"/>
+        </addColumn>
+        <addForeignKeyConstraint
+                baseColumnNames="BUID" baseTableName="tblmbatchpayment"
+                constraintName="businessunit_batchpayment_fk" referencedColumnNames="businessunitid"
+                referencedTableName="tblmbusinessunit"/>
+    </changeSet>
+
+    <changeSet id="VKM0000000089" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from tblmmvno where MVNOID=1;
+            </sqlCheck>
+        </preConditions>
+        <sql>
+            UPDATE tblmmvno set username="superadmin" where MVNOID=1
+        </sql>
+    </changeSet>
+    <changeSet id="VKM0000000090" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from tblmmvno where MVNOID=2;
+            </sqlCheck>
+        </preConditions>
+        <sql>
+            UPDATE tblmmvno set username="admin" where MVNOID=2;
+        </sql>
+    </changeSet>
+    <!--    Drop Uniqukey from Pincode Master Table-->
+    <changeSet id="DB0000000022" author="Darshan Bharambe">
+        <preConditions onFail="MARK_RAN">
+            <indexExists tableName="tblmpincode" indexName="mpincode_pincodeId_unq" columnNames="pincode"></indexExists>
+        </preConditions>
+        <dropUniqueConstraint constraintName="mpincode_pincodeId_unq"
+                              tableName="tblmpincode"
+                              uniqueColumns="pincode"/>
+    </changeSet>
+    <!--    Changeset For Update MVNOID -->
+    <changeSet id="KS0000000006" author="Kalp Shah" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*)
+                FROM tblroles WHERE roleid="1";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="tblroles">
+            <column name="MVNOID" value="1"></column>
+            <where>roleid='1'</where>
+        </update>
+    </changeSet>
+
+
+    <changeSet id="VM00000000017" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tbltbatchpaymentassignment"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tbltbatchpaymentassignment">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tbltbatchpaymentassignment_id_pk" unique="true"
+                             uniqueConstraintName="tbltbatchpaymentassignment_id_unq"/>
+            </column>
+            <column name="batch_id" type="bigint"/>
+            <column name="staff_id" type="bigint"/>
+            <column name="next_staff_id" type="bigint"/>
+            <column name="status" type="varchar(50)"/>
+            <column name="remark" type="varchar(200)"/>
+            <column name="assigneddate" type="TIMESTAMP"/>
+            <column name="assignedstatus" type="varchar(50)"/>
+        </createTable>
+        <addAutoIncrement tableName="tbltbatchpaymentassignment"
+                          columnName="id" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+    </changeSet>
+
+    <changeSet id="VM00000000018" author="Vikas Anand" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyTableName="tbltbatchpaymentmapping"
+                                            foreignKeyName="batchpayment_batch_id_fk"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint
+                baseColumnNames="batch_id" baseTableName="tbltbatchpaymentmapping"
+                constraintName="batchpayment_batch_id_fk" referencedColumnNames="id"
+                referencedTableName="tblmbatchpayment"/>
+    </changeSet>
+    <changeSet id="VM00000000019" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyTableName="tbltbatchpaymentassignment"
+                                            foreignKeyName="tbltbatchpaymentassignment_batch_id_fk"/>
+            </not>
+        </preConditions>
+
+        <addForeignKeyConstraint
+                baseColumnNames="batch_id" baseTableName="tbltbatchpaymentassignment"
+                constraintName="tbltbatchpaymentassignment_batch_id_fk" referencedColumnNames="id"
+                referencedTableName="tblmbatchpayment"/>
+    </changeSet>
+    <changeSet id="VM00000000020" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyTableName="tbltbatchpaymentassignment"
+                                            foreignKeyName="tbltbatchpaymentassignment_staff_id_fk"/>
+            </not>
+        </preConditions>
+
+        <addForeignKeyConstraint
+                baseColumnNames="staff_id" baseTableName="tbltbatchpaymentassignment"
+                constraintName="tbltbatchpaymentassignment_staff_id_fk" referencedColumnNames="staffid"
+                referencedTableName="tblstaffuser"/>
+    </changeSet>
+    <changeSet id="VM00000000021" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyTableName="tbltbatchpaymentassignment"
+                                            foreignKeyName="tbltbatchpaymentassignment_nextstff_id_fk"/>
+            </not>
+        </preConditions>
+
+
+        <addForeignKeyConstraint
+                baseColumnNames="next_staff_id" baseTableName="tbltbatchpaymentassignment"
+                constraintName="tbltbatchpaymentassignment_nextstff_id_fk" referencedColumnNames="staffid"
+                referencedTableName="tblstaffuser"/>
+    </changeSet>
+    <changeSet id="VM00000000022" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tbltbatchpaymentdetails"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tbltbatchpaymentdetails">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="tbltbatchpaymentdetails_id_pk" unique="true"
+                             uniqueConstraintName="tbltbatchpaymentdetails_id_unq"/>
+            </column>
+            <column name="batch_id" type="bigint"/>
+            <column name="staff_id" type="bigint"/>
+            <column name="next_staff_id" type="bigint"/>
+            <column name="status" type="varchar(50)"/>
+            <column name="remark" type="varchar(200)"/>
+            <column name="assigneddate" type="TIMESTAMP"/>
+            <column name="assignedstatus" type="varchar(50)"/>
+            <column name="is_delete" type="tinyint(1)" defaultValue="0"/>
+        </createTable>
+        <addAutoIncrement tableName="tbltbatchpaymentdetails"
+                          columnName="id" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+        <addForeignKeyConstraint
+                baseColumnNames="batch_id" baseTableName="tbltbatchpaymentdetails"
+                constraintName="tbltbatchpaymentdetails_batch_id_fk" referencedColumnNames="id"
+                referencedTableName="tblmbatchpayment"/>
+        <addForeignKeyConstraint
+                baseColumnNames="staff_id" baseTableName="tbltbatchpaymentdetails"
+                constraintName="tbltbatchpaymentdetails_staff_id_fk" referencedColumnNames="staffid"
+                referencedTableName="tblstaffuser"/>
+        <addForeignKeyConstraint
+                baseColumnNames="next_staff_id" baseTableName="tbltbatchpaymentdetails"
+                constraintName="tbltbatchpaymentdetails_nextstff_id_fk" referencedColumnNames="staffid"
+                referencedTableName="tblstaffuser"/>
+    </changeSet>
+
+
+    <!--    <changeSet id="AMUP0000000312" author="Akshay Mewada" runOnChange="true">-->
+    <!--        <sql>-->
+    <!--            <![CDATA[-->
+    <!--            &#45;&#45; Find the maximum existing SERVICEID-->
+    <!--            SELECT @max_serviceid := MAX(SERVICEID) FROM tblclientservice;-->
+    <!--            ]]>-->
+    <!--        </sql>-->
+
+    <!--        <sql>-->
+    <!--            <![CDATA[-->
+    <!--            &#45;&#45; Insert duplicate records with incremented SERVICEID starting from @max_serviceid + 1-->
+    <!--            INSERT INTO tblclientservice (SERVICEID, NAME, VALUE, MVNOID)-->
+    <!--            SELECT IFNULL((SELECT MAX(SERVICEID) FROM tblclientservice), @max_serviceid) + ROW_NUMBER() OVER (ORDER BY SERVICEID) AS SERVICEID,-->
+    <!--                    NAME,-->
+    <!--                   VALUE,-->
+    <!--                   1 AS MVNOID-->
+    <!--            FROM tblclientservice WHERE MVNOID='2';-->
+    <!--            ]]>-->
+    <!--        </sql>-->
+
+    <!--        <sql>-->
+    <!--            <![CDATA[-->
+    <!--            &#45;&#45; Optional: View the inserted duplicate records-->
+    <!--            SELECT * FROM tblclientservice WHERE SERVICEID > @max_serviceid;-->
+    <!--            ]]>-->
+    <!--         </sql>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="AMUP0000000421" author="Akshay Mewada" runOnChange="true">-->
+    <!--        <sql>-->
+    <!--            <![CDATA[-->
+    <!--            DELETE t1-->
+    <!--            FROM tblclientservice t1-->
+    <!--            JOIN (-->
+    <!--            SELECT name, MVNOID, MAX(serviceid) AS max_serviceid-->
+    <!--            FROM tblclientservice-->
+    <!--            GROUP BY name, MVNOID-->
+    <!--            HAVING COUNT(*) > 1-->
+    <!--            ) t2 ON t1.name = t2.name AND t1.MVNOID = t2.MVNOID AND t1.serviceid < t2.max_serviceid;-->
+
+    <!--            ]]>-->
+    <!--	    </sql>-->
+    <!--    </changeSet>-->
+    <changeSet id="VM00000000023" author="Vikas Anand">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblmmvno WHERE MVNOID=1;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblmmvno">
+            <column name="MVNOID" value="1"></column>
+            <column name="NAME" value="superadmin"></column>
+            <column name="SUFFIX" value="DEF"></column>
+            <column name="description" value="Default MVNO"></column>
+            <column name="EMAIL" value="admin@default.com"></column>
+            <column name="PHONE" value="1234567890"></column>
+            <column name="ADDRESS" value="INDIA"></column>
+            <column name="status" value="Active"></column>
+            <column name="LOGOFILE" value="NULL"></column>
+            <column name="MVNOHEADER" value="NULL"></column>
+            <column name="MVNOFOOTER" value="NULL"></column>
+            <column name="CREATEDATE" value="2021-10-03 18:53:46"></column>
+            <column name="LASTMODIFIEDDATE" value="2021-10-03 18:53:46"></column>
+        </insert>
+    </changeSet>
+    <changeSet id="SKP000000001" author="SHUBHAM KUMAR PATEL" runOnChange="true">
+        <sql dbms="mysql" splitStatements="true" endDelimiter="//" stripComments="true" markRun="true">
+
+            CREATE PROCEDURE IF NOT EXISTS updates_mvnoid(IN old_mvnoid INT, IN new_mvnoid INT)
+            BEGIN
+            DECLARE tableName VARCHAR(100);
+            DECLARE done BOOLEAN DEFAULT FALSE;
+
+            DECLARE cur CURSOR FOR
+            SELECT TABLE_NAME
+            FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_SCHEMA = 'adoptrevenuemanagement'
+            AND COLUMN_NAME LIKE '%mvnoid%'
+            AND TABLE_NAME &lt;&gt; 'tblmmvno';
+
+            DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+            SET FOREIGN_KEY_CHECKS = 0;
+
+            OPEN cur;
+            read_loop: LOOP
+            FETCH cur INTO tableName;
+            IF done THEN
+            LEAVE read_loop;
+            END IF;
+            SET @sql = CONCAT('UPDATE ', tableName, ' SET mvnoId =',new_mvnoid,' WHERE mvnoId = ', old_mvnoid ,';');
+            select @sql;
+            PREPARE stmt FROM @sql;
+            EXECUTE stmt;
+            DEALLOCATE PREPARE stmt;
+            END LOOP;
+            CLOSE cur;
+            SET FOREIGN_KEY_CHECKS = 1;
+
+            END//
+
+        </sql>
+    </changeSet>
+
+    <changeSet id="SKP000000001DROP" author="Akshay Mewada" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">SELECT COUNT(*)
+                FROM information_schema.ROUTINES
+                WHERE ROUTINE_NAME = 'updates_mvnoid'
+                AND ROUTINE_TYPE = 'PROCEDURE'
+                AND ROUTINE_SCHEMA = 'adoptrevenuemanagement';
+            </sqlCheck>
+        </preConditions>
+        <sql>use adoptrevenuemanagement;</sql>
+        <sql>
+            DROP PROCEDURE IF EXISTS updates_mvnoid;
+        </sql>
+    </changeSet>
+
+    <changeSet id="SKP000000001UPDATE" author="SHUBHAM KUMAR PATEL" runOnChange="true">
+        <sql dbms="mysql" splitStatements="true" endDelimiter="//" stripComments="true" markRun="true">
+
+            CREATE PROCEDURE IF NOT EXISTS updates_mvnoid(IN old_mvnoid INT, IN new_mvnoid INT)
+            BEGIN
+            DECLARE tableName VARCHAR(100);
+            DECLARE done BOOLEAN DEFAULT FALSE;
+
+            DECLARE cur CURSOR FOR
+            SELECT TABLE_NAME
+            FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_SCHEMA = 'adoptrevenuemanagement'
+            AND COLUMN_NAME LIKE '%mvnoid%'
+            AND TABLE_NAME NOT IN (
+            'tblmmvno', 'tblstaffuser',
+            'tblroles', 'tblstaffrolerel', 'tbltstaffuserreceiptmapping',
+            'tblclientservice'
+            );
+
+            DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+            SET FOREIGN_KEY_CHECKS = 0;
+
+            OPEN cur;
+            read_loop: LOOP
+            FETCH cur INTO tableName;
+            IF done THEN
+            LEAVE read_loop;
+            END IF;
+            SET @sql = CONCAT('UPDATE ', tableName, ' SET mvnoId =',new_mvnoid,' WHERE mvnoId = ', old_mvnoid ,';');
+            select @sql;
+            PREPARE stmt FROM @sql;
+            EXECUTE stmt;
+            DEALLOCATE PREPARE stmt;
+            END LOOP;
+            CLOSE cur;
+            SET FOREIGN_KEY_CHECKS = 1;
+
+            END//
+
+        </sql>
+    </changeSet>
+    <changeSet id="SKP000000002UPDATE" author="SHUBHAM KUMAR PATEL" runOnChange="true">
+        <sql>
+            DROP PROCEDURE IF EXISTS updates_mvnoid;
+        </sql>
+        <sql dbms="mysql" splitStatements="true" endDelimiter="//" stripComments="true" markRun="true">
+
+            CREATE PROCEDURE IF NOT EXISTS updates_mvnoid(IN old_mvnoid INT, IN new_mvnoid INT)
+            BEGIN
+            DECLARE tableName VARCHAR(100);
+            DECLARE done BOOLEAN DEFAULT FALSE;
+            DECLARE cur CURSOR FOR
+            SELECT TABLE_NAME
+            FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_SCHEMA = 'adoptrevenuemanagement'
+            AND COLUMN_NAME LIKE '%mvnoid%'
+            AND TABLE_NAME NOT IN (
+            'tblmmvno', 'tblstaffuser','tblroles', 'tblstaffrolerel',
+            'tbltstaffuserreceiptmapping','tblclientservice',
+            'tblteams','tbltemplatemanagement'
+            );
+            DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+            SET FOREIGN_KEY_CHECKS = 0;
+            OPEN cur;
+            read_loop: LOOP
+            FETCH cur INTO tableName;
+            IF done THEN
+            LEAVE read_loop;
+            END IF;
+            SET @sql = CONCAT('UPDATE ', tableName, ' SET mvnoId =',new_mvnoid,' WHERE mvnoId = ', old_mvnoid ,';');
+            select @sql;
+            PREPARE stmt FROM @sql;
+            EXECUTE stmt;
+            DEALLOCATE PREPARE stmt;
+            END LOOP;
+            CLOSE cur;
+            SET FOREIGN_KEY_CHECKS = 1;
+            END//
+
+        </sql>
+    </changeSet>
+    <changeSet id="YP0000000150" author="Yogesh Patil">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tbltmvnodiscountmapping"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tbltmvnodiscountmapping">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="discount" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="mvnoid" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="count_from" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="count_to" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="charge_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="charge_name" type="varchar(150)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATEDATE" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LASTMODIFIEDDATE" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATEDBYSTAFFID" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LASTMODIFIEDBYSTAFFID" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="createbyname" type="varchar(100)"></column>
+            <column name="updatebyname" type="varchar(100)"></column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="NS0000000001" author="Nikhil Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblmmvno" columnName="full_name"></columnExists>
+            </not>
+        </preConditions>
+        <addColumn tableName="tblmmvno">
+            <column name="full_name" type="varchar(255)"></column>
+        </addColumn>
+    </changeSet>
+    <changeSet id="YGADDRESS0001" author="Yash Godhani" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="tblmsubscriberaddressrel" columnName="landmark"/>
+        </preConditions>
+        <modifyDataType tableName="tblmsubscriberaddressrel" columnName="landmark" newDataType="varchar(500)"/>
+    </changeSet>
+    <changeSet id="KB0000000401" author="Keval Bavisi">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist WHERE list_value = 'Laxmi_QR_Code';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="Laxmi QR Code"></column>
+            <column name="list_value" value="Laxmi_QR_Code"></column>
+            <column name="list_type" value="ONLINE"></column>
+            <column name="status" value="Active"></column>
+        </insert>
+    </changeSet>
+    <changeSet id="KB0000000402" author="Keval Bavisi">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM tblcommonlist WHERE list_value = 'PHONEPE';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="tblcommonlist">
+            <column name="list_text" value="PhonePe"></column>
+            <column name="list_value" value="PHONEPE"></column>
+            <column name="list_type" value="ONLINE"></column>
+            <column name="status" value="Active"></column>
+        </insert>
+    </changeSet>
+    <changeSet id="KB0000000403" author="Keval Bavisi">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM tblcommonlist WHERE list_value = 'Laxmi_QR_Code' AND list_type = 'OPG Adjustment';
+            </sqlCheck>
+        </preConditions>
+        <update tableName="tblcommonlist">
+            <column name="list_type" value="ONLINE"></column>
+            <where>list_value = 'Laxmi_QR_Code' AND list_type = 'OPG Adjustment'</where>
+        </update>
+    </changeSet>
+    <changeSet id="DB0000000021" author="Darshan Bharambe">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmscheduleraudit"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmscheduleraudit">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="scheduler_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_time" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_time" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_count" type="INT">
+                <constraints nullable="true"/>
+            </column>
+            <column name="description" type="longtext">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+
+    <changeSet id="KBCD00000003" author="Keval Bavisi">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="TBLTCREDITDOC"/>
+        </preConditions>
+
+        <sql>
+            UPDATE adoptrevenuemanagement.TBLTCREDITDOC t1
+            JOIN (
+            SELECT CREDITDOCID, CUSTID, referenceno,
+            ROW_NUMBER() OVER (PARTITION BY CUSTID, referenceno ORDER BY CREDITDOCID) AS row_num
+            FROM adoptrevenuemanagement.TBLTCREDITDOC
+            ) t2 ON t1.CREDITDOCID = t2.CREDITDOCID
+            SET t1.referenceno = NULL
+            WHERE t2.row_num > 1;
+        </sql>
+    </changeSet>
+
+    <changeSet id="KBCD00000004" author="Keval Bavisi">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="TBLTCREDITDOC"/>
+        </preConditions>
+
+        <addUniqueConstraint
+                tableName="TBLTCREDITDOC"
+                columnNames="CUSTID, referenceno"
+                constraintName="unique_custid_referenceno"/>
+    </changeSet>
+
+
+    <changeSet id="DKONLINEAUDIT001" author="Dhaval Khalasi">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tbltonlinepaymentaudit"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tbltonlinepaymentaudit">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="orderid" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="custid" type="INT"/>
+            <column name="payment" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="pgtransactionid" type="VARCHAR(255)"/>
+            <column name="payment_date" type="TIMESTAMP"/>
+            <column name="plan_id" type="INT"/>
+            <column name="transaction_date" type="TIMESTAMP"/>
+            <column name="customer_user_name" type="VARCHAR(255)"/>
+            <column name="mvnoid" type="INT"/>
+            <column name="buid" type="INT"/>
+            <column name="creditdocid" type="INT"/>
+            <column name="partnerid" type="INT"/>
+            <column name="created_by_id" type="INT"/>
+            <column name="created_by_name" type="VARCHAR(255)"/>
+            <column name="account_number" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="DS00000001" author="Darshit Satani">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="schedulerlock"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="schedulerlock">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="locked" type="BIT" defaultValueBoolean="false"/>
+            <column name="lockedby" type="VARCHAR(45)"/>
+        </createTable>
+    </changeSet>
+<!--    <changeSet id="SKP000000003" author="SUBHAM KUMAR PATEL" runOnChange="true">-->
+<!--        <preConditions onFail="MARK_RAN">-->
+<!--            <not>-->
+<!--                <tableExists tableName="tblchildcustomer"/>-->
+<!--            </not>-->
+<!--        </preConditions>-->
+
+<!--        <createTable tableName="tblchildcustomer">-->
+
+<!--            <column name="id" type="BIGINT"/>-->
+<!--            <column name="first_name" type="VARCHAR(255)"/>-->
+<!--            <column name="last_name" type="VARCHAR(255)"/>-->
+<!--            <column name="user_name" type="VARCHAR(255)"/>-->
+<!--            <column name="password" type="VARCHAR(255)"/>-->
+<!--            <column name="email" type="VARCHAR(255)"/>-->
+<!--            <column name="last_modify_by_staff_id" type="BIGINT"/>-->
+<!--            <column name="created_by_name" type="VARCHAR(255)"/>-->
+<!--            <column name="updated_by_name" type="VARCHAR(255)"/>-->
+<!--            <column name="create_date_time" type="TIMESTAMP"/>-->
+<!--            <column name="modify_date_time" type="TIMESTAMP"/>-->
+
+<!--            <column name="create_by_staff_id" type="BIGINT">-->
+<!--                <constraints nullable="true"-->
+<!--                             foreignKeyName="fk_create_by_staff_id"-->
+<!--                             referencedTableName="tblstaffuser"-->
+<!--                             referencedColumnNames="staffid"/>-->
+<!--            </column>-->
+
+<!--            <column name="mvno_id" type="BIGINT">-->
+<!--                <constraints nullable="false"-->
+<!--                             foreignKeyName="fk_mvno_id"-->
+<!--                             referencedTableName="tblmmvno"-->
+<!--                             referencedColumnNames="MVNOID"/>-->
+<!--            </column>-->
+
+<!--            <column name="parent_cust_id" type="BIGINT">-->
+<!--                <constraints nullable="true"-->
+<!--                             foreignKeyName="fk_childcustomer_parent"-->
+<!--                             referencedTableName="tblcustomers"-->
+<!--                             referencedColumnNames="custid"/>-->
+<!--            </column>-->
+<!--            <column name="wallet" type="DOUBLE"/>-->
+<!--            <column name="status" type="VARCHAR(255)"/>-->
+<!--            <column name="bu_Id" type="INT"/>-->
+<!--            <column name="isdeleted" type="BOOLEAN"/>-->
+<!--            <column name="isparent" type="BOOLEAN"/>-->
+<!--            <column name="mobilenumber" type="VARCHAR(255)"/>-->
+<!--        </createTable>-->
+<!--    </changeSet>-->
+<!--    <changeSet id="SKP000000004" author="Subham Kumar" runOnChange="true">-->
+<!--        <preConditions onFail="MARK_RAN">-->
+<!--            <not>-->
+<!--                <tableExists tableName="tblparentchildmappingrel"/>-->
+<!--            </not>-->
+<!--        </preConditions>-->
+<!--        <createTable tableName="tblparentchildmappingrel">-->
+<!--            <column name="id" type="BIGINT">-->
+<!--                <constraints nullable="false"/>-->
+<!--            </column>-->
+<!--            <column name="parent_username" type="VARCHAR(255)"/>-->
+<!--            <column name="child_username" type="VARCHAR(255)"/>-->
+
+<!--            <column name="create_by_staff_id" type="BIGINT">-->
+<!--                <constraints nullable="true"-->
+<!--                             foreignKeyName="fk_create_by_staffids"-->
+<!--                             referencedTableName="tblstaffuser"-->
+<!--                             referencedColumnNames="staffid"/>-->
+<!--            </column>-->
+
+<!--            <column name="mvno_id" type="BIGINT">-->
+<!--                <constraints nullable="false"-->
+<!--                             foreignKeyName="fk_mvno_ids"-->
+<!--                             referencedTableName="tblmmvno"-->
+<!--                             referencedColumnNames="MVNOID"/>-->
+<!--            </column>-->
+
+<!--            <column name="parent_cust_id" type="BIGINT">-->
+<!--                <constraints nullable="true"-->
+<!--                             foreignKeyName="fk_parent_customer"-->
+<!--                             referencedTableName="tblcustomers"-->
+<!--                             referencedColumnNames="custid"/>-->
+<!--            </column>-->
+<!--            <column name="isparent" type="BOOLEAN"/>-->
+<!--            <column name="child_cust_id" type="BIGINT"/>-->
+<!--        </createTable>-->
+<!--    </changeSet>-->
+
+<!--    <changeSet id="SKP000000005" author="Subham Kumar" runOnChange="true">-->
+
+<!--        <preConditions onFail="MARK_RAN">-->
+<!--            <not>-->
+<!--                <and>-->
+<!--                    <columnExists tableName="tblparentchildmappingrel" columnName="parent_firstname"/>-->
+<!--                    <columnExists tableName="tblparentchildmappingrel" columnName="parent_lastname"/>-->
+<!--                    <columnExists tableName="tblparentchildmappingrel" columnName="partner_id"/>-->
+<!--                </and>-->
+<!--            </not>-->
+<!--        </preConditions>-->
+
+<!--        <addColumn tableName="tblparentchildmappingrel">-->
+<!--            <column name="parent_firstname" type="varchar(50)"/>-->
+<!--            <column name="parent_lastname" type="varchar(50)"/>-->
+<!--            <column name="partner_id" type="BIGINT"/>-->
+<!--        </addColumn>-->
+<!--    </changeSet>-->
+
+    <changeSet id="KSSCHEDULER001" author="Kalp Shah">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblmschedulers"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tblmschedulers">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="scheduler_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="scheduler_time" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="schedule_type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="day_of_week" type="VARCHAR(255)"/>
+            <column name="day_of_month" type="BIGINT"/>
+            <column name="mvno_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="KSSCHEDULER002" author="Kalp Shah">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblmschedulers" columnName="status"></columnExists>
+            </not>
+        </preConditions>
+        <addColumn tableName="tblmschedulers">
+            <column name="status" type="varchar(50)"></column>
+        </addColumn>
+    </changeSet>
+    <changeSet id="VK00000000155" author="Varun Kumar" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tbltdepartmentplanmapping"></tableExists>
+            </not>
+        </preConditions>
+        <createTable tableName="tbltdepartmentplanmapping">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true"
+                             primaryKeyName="department_planmapping_id_pk"/>
+            </column>
+            <column name="department_id" type="bigint"/>
+            <column name="plan_id" type="bigint"/>
+        </createTable>
+        <addAutoIncrement tableName="tbltdepartmentplanmapping"
+                          columnName="id" columnDataType="bigint" startWith="1"
+                          incrementBy="1"/>
+    </changeSet>
+    <changeSet id="DKTRANSFER000001" author="Dhaval Khalasi">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="tblttransfer_audit"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tblttransfer_audit">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="amount" type="DECIMAL(20,4)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="from_parent_cust_id" type="BIGINT"/>
+            <column name="from_child_cust_id" type="BIGINT"/>
+            <column name="to_child_cust_id" type="BIGINT"/>
+            <column name="to_parent_cust_id" type="BIGINT"/>
+            <column name="main_cust_id" type="BIGINT"/>
+            <column name="created_date" type="DATETIME" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="DS000000001" author="Darshit Satani" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblmmvno" columnName="isp_bill_day"></columnExists>
+            </not>
+        </preConditions>
+        <addColumn tableName="tblmmvno">
+            <column name="isp_bill_day" type="bigint" defaultValue="1"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="DS000000002" author="Darshit Satani">
+        <preConditions>
+            <not>
+                <columnExists tableName="tblmmvno" columnName="bill_type"></columnExists>
+            </not>
+        </preConditions>
+        <addColumn tableName="tblmmvno">
+            <column name="bill_type" type="varchar(250)"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>
