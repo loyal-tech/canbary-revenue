@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Directory for log files -->
+    <property name="LOG_DIR" value="log"/>
+    <!-- Define pattern constant -->
+    <property name="LOG_PATTERN"
+              value='{"level":"%level", "user":"%X{userName:-N/A}", "traceId":"%X{traceId:-N/A}", "spanId":"%X{spanId:-N/A}", "type":"%X{type:-N/A}", "timestamp":"%d{ISO8601}", "module":"Adopt-Revenue-Management", "thread":"%thread", "sub-module":"%file", "line":"%line", "message":"%msg"}%n'/>
+
+    <springProfile name="file-logging">
+        <!-- Console Appender -->
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+        </appender>
+
+        <!-- ========================================================= -->
+        <!-- Main File Appender -->
+        <!-- ========================================================= -->
+        <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>${LOG_DIR}/adopt-revenue.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>${LOG_DIR}/adopt-revenue-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+                <maxFileSize>100MB</maxFileSize>
+                <maxHistory>10</maxHistory>
+            </rollingPolicy>
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+        </appender>
+
+    <!-- ========================================================= -->
+    <!-- Common Log Appender -->
+    <!-- ========================================================= -->
+    <appender name="COMMONLOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/AdoptWifiServer.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/AdoptWifiServer-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>100MB</maxFileSize>
+            <maxHistory>10</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ========================================================= -->
+    <!-- Invoice Appender -->
+    <!-- ========================================================= -->
+    <appender name="INVOICE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/invoiceCreation.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/invoiceCreation-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>100MB</maxFileSize>
+            <maxHistory>10</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ========================================================= -->
+    <!-- Loggers -->
+    <!-- ========================================================= -->
+    <logger name="commonlog" level="DEBUG" additivity="false">
+        <appender-ref ref="COMMONLOG"/>
+    </logger>
+
+    <logger name="com.adopt.revenuemanagement.core.service.prepaid.PrepaidInvoiceService" level="DEBUG"
+            additivity="false">
+        <appender-ref ref="INVOICE"/>
+    </logger>
+
+    <logger name="com.adopt.revenuemanagement.core.service.postpaid.PostpaidInvoiceService" level="DEBUG"
+            additivity="false">
+        <appender-ref ref="INVOICE"/>
+    </logger>
+
+    <logger name="com.adopt.revenuemanagement.core.service.common.InvoiceUtil" level="DEBUG" additivity="false">
+        <appender-ref ref="INVOICE"/>
+    </logger>
+
+    <logger name="com.adopt.revenuemanagement.productmanagement.Tax.service.TaxService" level="DEBUG"
+            additivity="false">
+        <appender-ref ref="INVOICE"/>
+    </logger>
+
+    <logger name="com.adopt.revenuemanagement.core.service.postpaid.PostPaidInvoiceUtil" level="DEBUG"
+            additivity="false">
+        <appender-ref ref="INVOICE"/>
+    </logger>
+
+    <logger name="com.adopt.revenuemanagement.core.entity.customers.SubscriberService" level="DEBUG" additivity="false">
+        <appender-ref ref="INVOICE"/>
+    </logger>
+
+    <logger name="com.adopt.revenuemanagement.rabbitmq.MessageReceiver" level="DEBUG" additivity="false">
+        <appender-ref ref="INVOICE"/>
+    </logger>
+
+    <!-- ========================================================= -->
+    <!-- Root Logger -->
+    <!-- ========================================================= -->
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="FILE"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="console-only">
+        <!-- Console Appender -->
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+    </springProfile>
+</configuration>

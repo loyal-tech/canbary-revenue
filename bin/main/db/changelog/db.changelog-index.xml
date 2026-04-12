@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd
+http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-3.8.xsd">
+
+    <changeSet id="VS00000009" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_custid_chargeid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_custid_chargeid" tableName="tbltcustchargehistory" >
+            <column name="cust_id"/>
+            <column name="charge_id"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000010" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_subscriberid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_subscriberid" tableName="tblcustpackagerel" >
+            <column name="custid"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000011" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_dbr_custid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_dbr_custid" tableName="tblcustomerdbr" >
+            <column name="custid"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000012" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_custrel_debitid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_custrel_debitid" tableName="tblcustpackagerel" >
+            <column name="debitdocid"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000013" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_debitdoc_subscriberid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_debitdoc_subscriberid" tableName="tbltdebitdocument" >
+            <column name="subscriberid"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000014" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_creditdebit_debitid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_creditdebit_debitid" tableName="tbltcreditdebitmapping" >
+            <column name="debitdocumentid"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000015" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="indx_tblcustomers_parentcustid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="indx_tblcustomers_parentcustid" tableName="tblcustomers" >
+            <column name="parentcustid"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="AM0000000361" author="Akshay Mewada">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="businessunit_customers_fk"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint
+                baseColumnNames="BUID" baseTableName="tblcustomers"
+                constraintName="businessunit_customers_fk" referencedColumnNames="businessunitid"
+                referencedTableName="tblmbusinessunit"/>
+    </changeSet>
+
+    <changeSet id="VS00000016" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="tbltdebitdocumenttaxrel_debitdocid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="tbltdebitdocumenttaxrel_debitdocid" tableName="tbltdebitdocumenttaxrel" >
+            <column name="debitdocumentid"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000017" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="TBLMSUBSCRIBERADDRESSREL_address_custid_version"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="TBLMSUBSCRIBERADDRESSREL_address_custid_version" tableName="TBLMSUBSCRIBERADDRESSREL">
+            <column name="ADDRESSTYPE"/>
+            <column name="SUBSCRIBERID"/>
+            <column name="version"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000018" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_custrel_custid_enddate"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_custrel_custid_enddate" tableName="tblcustpackagerel" >
+            <column name="custid"/>
+            <column name="enddate"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000019" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="tblmarea_id"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="tblmarea_id" tableName="tblmarea">
+            <column name="areaid"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000020" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="tblmcity_id"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="tblmcity_id" tableName="tblmcity">
+            <column name="cityid"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000021" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="tblmcountry_id"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="tblmcountry_id" tableName="tblmcountry">
+            <column name="countryid"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000022" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="tblmpincode_id"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="tblmpincode_id" tableName="tblmpincode">
+            <column name="pincodeid"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000023" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="tblmstate_id"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="tblmstate_id" tableName="tblmstate">
+            <column name="stateid"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000025" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_area_city"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_area_city" tableName="tblmsubscriberaddressrel">
+            <column name="AREAID"/>
+            <column name="CITYID"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000026" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_tblclientservice_name_mvno"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_tblclientservice_name_mvno" tableName="tblclientservice" >
+            <column name="name"/>
+            <column name="MVNOID"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000027" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_tblcustomers_id"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_tblcustomers_id" tableName="tblcustomers" >
+            <column name="custid"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000028" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="index_custLedgerDertail_custid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="index_custLedgerDertail_custid" tableName="tbltcustledgerdetails" >
+            <column name="custid"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000029" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="index_custLedger_custid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="index_custLedger_custid" tableName="tblmcustledger" >
+            <column name="custid"/>
+        </createIndex>
+    </changeSet>
+
+
+
+    <changeSet id="VS00000030" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="index_creditdoc_custid_status"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="index_creditdoc_custid_status" tableName="tbltcreditdoc" >
+            <column name="CUSTID"/>
+            <column name="STATUS"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000031" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="index_custchargehistory_name_chargetype"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="index_custchargehistory_name_chargetype" tableName="tbltcustchargehistory" >
+            <column name="cust_id"/>
+            <column name="charge_type"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="VS00000032" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="index_tbltcustomerservicemapping_custid"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="index_tbltcustomerservicemapping_custid" tableName="tbltcustomerservicemapping" >
+            <column name="custid"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000033" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="index_tbltcreditdoc_custid_status"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="index_tbltcreditdoc_custid_status" tableName="tbltcreditdoc" >
+            <column name="CUSTID"/>
+            <column name="STATUS"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000034" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="index_tbltdebitdocumentdetail_mvnodebitdoc"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="index_tbltdebitdocumentdetail_mvnodebitdoc" tableName="tbltdebitdocumentdetail" >
+            <column name="mvnodebitdocumentid"/>
+        </createIndex>
+    </changeSet>
+
+
+    <changeSet id="VS00000035" author="Virendra Soni">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="index_customer_customertype_cstatus"></indexExists>
+            </not>
+        </preConditions>
+        <createIndex indexName="index_customer_customertype_cstatus" tableName="tblcustomers" >
+            <column name="cstatus"/>
+            <column name="customertype"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

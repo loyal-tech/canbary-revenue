@@ -1,0 +1,16 @@
+# Use Liquibase CLI image with same version as Gradle dependency
+FROM liquibase/liquibase:4.3.5
+
+# Set the working directory inside the container
+WORKDIR /liquibase
+
+# Copy your changelogs from your project into the container
+# Adjust path if needed based on your project structure
+COPY src/main/resources/db/changelog ./db/changelog
+
+# Optionally copy liquibase.properties if you use it for config
+# COPY liquibase.properties .
+
+# Default command (can be overridden in Kubernetes Job or docker run)
+# This points to your main changelog
+CMD ["--changeLogFile=db/changelog/db.changelog.main.xml", "update"]

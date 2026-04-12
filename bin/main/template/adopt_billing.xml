@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="PDF2Jrxml Form" pageWidth="612" pageHeight="792" columnWidth="612" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="245df100-824c-4686-91e9-15215c9acf7e">
+	<subDataset name="ChargeList" uuid="1470ca7f-50f9-4781-9af7-ed3e04841738">
+		<queryString language="xPath">
+			<![CDATA[/invoice/invoiceDetail/invoiceList]]>
+		</queryString>
+		<field name="invoiceList" class="java.lang.String">
+			<fieldDescription><![CDATA[child::text()]]></fieldDescription>
+		</field>
+		<field name="name" class="java.lang.String">
+			<fieldDescription><![CDATA[name]]></fieldDescription>
+		</field>
+		<field name="price" class="java.lang.String">
+			<fieldDescription><![CDATA[price]]></fieldDescription>
+		</field>
+		<field name="description" class="java.lang.String">
+			<fieldDescription><![CDATA[description]]></fieldDescription>
+		</field>
+	</subDataset>
+	<queryString language="xPath">
+		<![CDATA[/invoice]]>
+	</queryString>
+	<field name="id" class="java.lang.String">
+		<fieldDescription><![CDATA[id]]></fieldDescription>
+	</field>
+	<field name="number" class="java.lang.String">
+		<fieldDescription><![CDATA[number]]></fieldDescription>
+	</field>
+	<field name="customerId" class="java.lang.String">
+		<fieldDescription><![CDATA[customerId]]></fieldDescription>
+	</field>
+	<field name="billDate" class="java.lang.String">
+		<fieldDescription><![CDATA[billDate]]></fieldDescription>
+	</field>
+	<field name="createDate" class="java.lang.String">
+		<fieldDescription><![CDATA[createDate]]></fieldDescription>
+	</field>
+	<field name="startDate" class="java.lang.String">
+		<fieldDescription><![CDATA[startDate]]></fieldDescription>
+	</field>
+	<field name="endDate" class="java.lang.String">
+		<fieldDescription><![CDATA[endDate]]></fieldDescription>
+	</field>
+	<field name="dueDate" class="java.lang.String">
+		<fieldDescription><![CDATA[dueDate]]></fieldDescription>
+	</field>
+	<field name="latePaymentDate" class="java.lang.String">
+		<fieldDescription><![CDATA[latePaymentDate]]></fieldDescription>
+	</field>
+	<field name="charge" class="java.lang.String">
+		<fieldDescription><![CDATA[charge]]></fieldDescription>
+	</field>
+	<field name="tax" class="java.lang.Double">
+		<fieldDescription><![CDATA[tax]]></fieldDescription>
+	</field>
+	<field name="discount" class="java.lang.String">
+		<fieldDescription><![CDATA[discount]]></fieldDescription>
+	</field>
+	<field name="usage" class="java.lang.String">
+		<fieldDescription><![CDATA[usage]]></fieldDescription>
+	</field>
+	<field name="payment" class="java.lang.String">
+		<fieldDescription><![CDATA[payment]]></fieldDescription>
+	</field>
+	<field name="previousBalance" class="java.lang.String">
+		<fieldDescription><![CDATA[previousBalance]]></fieldDescription>
+	</field>
+	<field name="latePaymentFee" class="java.lang.String">
+		<fieldDescription><![CDATA[latePaymentFee]]></fieldDescription>
+	</field>
+	<field name="currentPayment" class="java.lang.String">
+		<fieldDescription><![CDATA[currentPayment]]></fieldDescription>
+	</field>
+	<field name="currentDebit" class="java.lang.String">
+		<fieldDescription><![CDATA[currentDebit]]></fieldDescription>
+	</field>
+	<field name="currentCredit" class="java.lang.String">
+		<fieldDescription><![CDATA[currentCredit]]></fieldDescription>
+	</field>
+	<field name="totalDue" class="java.lang.String">
+		<fieldDescription><![CDATA[totalDue]]></fieldDescription>
+	</field>
+	<field name="totalAmountInWords" class="java.lang.String">
+		<fieldDescription><![CDATA[totalAmountInWords]]></fieldDescription>
+	</field>
+	<field name="totalDueInWords" class="java.lang.String">
+		<fieldDescription><![CDATA[totalDueInWords]]></fieldDescription>
+	</field>
+	<field name="accountnumber" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/accountnumber]]></fieldDescription>
+	</field>
+	<field name="email" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/email]]></fieldDescription>
+	</field>
+	<field name="gst" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/gst]]></fieldDescription>
+	</field>
+	<field name="pan" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/pan]]></fieldDescription>
+	</field>
+	<field name="firstname" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/firstname]]></fieldDescription>
+	</field>
+	<field name="lastname" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/lastname]]></fieldDescription>
+	</field>
+	<field name="phone" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/phone]]></fieldDescription>
+	</field>
+	<field name="subscriberpackage" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/subscriberpackage]]></fieldDescription>
+	</field>
+	<field name="subscriberpackageid" class="java.lang.String">
+		<fieldDescription><![CDATA[customerInformation/subscriberpackageid]]></fieldDescription>
+	</field>
+	<field name="address1" class="java.lang.String">
+		<fieldDescription><![CDATA[addressDetail/address1]]></fieldDescription>
+	</field>
+	<field name="address2" class="java.lang.String">
+		<fieldDescription><![CDATA[addressDetail/address2]]></fieldDescription>
+	</field>
+	<field name="addresstype" class="java.lang.String">
+		<fieldDescription><![CDATA[addressDetail/addresstype]]></fieldDescription>
+	</field>
+	<field name="city" class="java.lang.String">
+		<fieldDescription><![CDATA[addressDetail/city]]></fieldDescription>
+	</field>
+	<field name="country" class="java.lang.String">
+		<fieldDescription><![CDATA[addressDetail/country]]></fieldDescription>
+	</field>
+	<field name="pincode" class="java.lang.String">
+		<fieldDescription><![CDATA[addressDetail/pincode]]></fieldDescription>
+	</field>
+	<field name="state" class="java.lang.String">
+		<fieldDescription><![CDATA[addressDetail/state]]></fieldDescription>
+	</field>
+	<field name="alias" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/alias]]></fieldDescription>
+	</field>
+	<field name="saccode" class="java.lang.String">
+		<fieldDescription><![CDATA[invoiceDetail/invoiceList/saccode]]></fieldDescription>
+	</field>
+	<field name="cprice" class="java.lang.String">
+		<fieldDescription><![CDATA[invoiceDetail/invoiceList/price]]></fieldDescription>
+	</field>
+	<field name="description" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/description]]></fieldDescription>
+	</field>
+	<field name="downloadqos" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/downloadqos]]></fieldDescription>
+	</field>
+	<field name="enddate" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/enddate]]></fieldDescription>
+	</field>
+	<field name="planname" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/name]]></fieldDescription>
+	</field>
+	<field name="displayname" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/displayname]]></fieldDescription>
+	</field>
+	<field name="postpaidplanid" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/postpaidplanid]]></fieldDescription>
+	</field>
+	<field name="quota" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/quota]]></fieldDescription>
+	</field>
+	<field name="quotaunit" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/quotaunit]]></fieldDescription>
+	</field>
+	<field name="status" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/status]]></fieldDescription>
+	</field>
+	<field name="uploadqos" class="java.lang.String">
+		<fieldDescription><![CDATA[planInformation/uploadqos]]></fieldDescription>
+	</field>
+	<field name="laststatuschange" class="java.lang.String">
+		<fieldDescription><![CDATA[laststatuschange]]></fieldDescription>
+	</field>
+	<field name="invoicelist" class="java.lang.String"/>
+	<field name="payment_mode" class="java.lang.String"/>
+	<field name="collect_by" class="java.lang.String"/>
+	<field name="payment_date" class="java.lang.String"/>
+	<field name="customer_name" class="java.lang.String"/>
+	<field name="price" class="java.lang.Integer"/>
+	<field name="total" class="java.lang.Double"/>
+	<variable name="tacCal" class="java.lang.Double">
+		<initialValueExpression><![CDATA[$F{tax}]]></initialValueExpression>
+	</variable>
+	<variable name="divideTax" class="java.math.BigDecimal">
+		<initialValueExpression><![CDATA[2]]></initialValueExpression>
+	</variable>
+	<title>
+		<band height="790">
+			<image scaleImage="RetainShape" hAlign="Left" vAlign="Top" isUsingCache="true" onErrorType="Blank">
+				<reportElement x="506" y="50" width="84" height="75" uuid="7bdb0cfc-62b9-4a22-9480-06f92855496e"/>
+				<graphicElement fill="Solid"/>
+				<imageExpression><![CDATA["//root/bcc.png"]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="76" y="173" width="1" height="94" uuid="8f172aad-d03c-4012-a006-a0257384c3c3"/>
+			</line>
+			<line>
+				<reportElement x="260" y="173" width="1" height="94" uuid="6a8a6f47-6e70-4e97-a7e7-acea26e8406b"/>
+			</line>
+			<line>
+				<reportElement x="76" y="172" width="184" height="1" uuid="801513e9-70f4-4ba8-a314-45bd29246c4a"/>
+			</line>
+			<line>
+				<reportElement x="76" y="193" width="184" height="1" uuid="0cff5ca4-3b07-4f90-be82-3a60c7b5b456"/>
+			</line>
+			<line>
+				<reportElement x="76" y="267" width="184" height="1" uuid="cf461f36-09e3-49a0-866d-e3bdc71c38ea"/>
+			</line>
+			<line>
+				<reportElement x="18" y="283" width="1" height="39" uuid="ba815e92-1cab-4761-b929-dafbff4c43ca"/>
+			</line>
+			<line>
+				<reportElement x="121" y="283" width="1" height="15" uuid="429183b0-3f11-441d-928f-12fee15369bf"/>
+			</line>
+			<line>
+				<reportElement x="121" y="289" width="1" height="32" uuid="37da1218-b96c-44b8-854e-b06dba2f5049"/>
+			</line>
+			<line>
+				<reportElement x="210" y="283" width="1" height="15" uuid="12e0c090-cdb5-45f2-afec-5e1a8dc45fd8"/>
+			</line>
+			<line>
+				<reportElement x="210" y="288" width="1" height="34" uuid="97e561cb-5ee6-4ec9-8e3a-676bd6ead46e"/>
+			</line>
+			<line>
+				<reportElement x="314" y="283" width="1" height="15" uuid="d5ef0c8b-9b60-488d-bb28-5098e408624b"/>
+			</line>
+			<line>
+				<reportElement x="314" y="288" width="1" height="34" uuid="ce21728e-cce5-4fb2-906f-aae8221f9d49"/>
+			</line>
+			<line>
+				<reportElement x="406" y="283" width="1" height="15" uuid="0e26de6a-afd0-4e26-9eb8-edcf467657b5"/>
+			</line>
+			<line>
+				<reportElement x="406" y="289" width="1" height="32" uuid="b6a90d7f-178d-4237-8915-93a052c9b39f"/>
+			</line>
+			<line>
+				<reportElement x="500" y="283" width="1" height="15" uuid="d6fc155e-5663-4b77-856f-c583b7dede4e"/>
+			</line>
+			<line>
+				<reportElement x="500" y="289" width="1" height="32" uuid="e0bfc9b1-9701-47c3-8c51-744ba3957789"/>
+			</line>
+			<line>
+				<reportElement x="18" y="283" width="577" height="1" uuid="13207e1f-5e97-4d09-a066-003c75ae91bc"/>
+			</line>
+			<line>
+				<reportElement x="18" y="301" width="576" height="1" uuid="ee2d8ee4-6871-410c-b9d3-f38698d2502e"/>
+			</line>
+			<line>
+				<reportElement x="19" y="322" width="577" height="1" uuid="c305af98-c8cb-4f60-b994-20aa680bf434"/>
+			</line>
+			<line>
+				<reportElement x="18" y="340" width="1" height="97" uuid="c9b08ffe-2189-4258-9387-bfc1cc2e4cbe"/>
+			</line>
+			<line>
+				<reportElement x="201" y="340" width="1" height="18" uuid="f0ea12bc-1554-4bdb-87c7-0aafd9a73c58"/>
+			</line>
+			<line>
+				<reportElement x="201" y="358" width="1" height="79" uuid="c827a32b-f48e-451b-be52-4965077db19b"/>
+			</line>
+			<line>
+				<reportElement x="325" y="340" width="1" height="18" uuid="fe6cfa11-9000-4057-9b5f-b0a2f7759ea4"/>
+			</line>
+			<line>
+				<reportElement x="325" y="358" width="1" height="79" uuid="0667a8f8-a629-46ea-b468-f7ebdf546be0"/>
+			</line>
+			<line>
+				<reportElement x="381" y="340" width="1" height="18" uuid="7fff152b-053d-45d1-acb1-45932cd4f4c4"/>
+			</line>
+			<line>
+				<reportElement x="381" y="358" width="1" height="79" uuid="1406c7a1-3e18-447e-a00c-190fbf69618f"/>
+			</line>
+			<line>
+				<reportElement x="437" y="340" width="1" height="18" uuid="385d29b4-7707-424c-b54d-26f40e778348"/>
+			</line>
+			<line>
+				<reportElement x="437" y="358" width="1" height="79" uuid="82a0df54-a17e-44b5-86b9-dd0d8587a935"/>
+			</line>
+			<line>
+				<reportElement x="504" y="340" width="1" height="18" uuid="586cabcb-bbca-4f7c-8e02-849be76ff477"/>
+			</line>
+			<line>
+				<reportElement x="504" y="358" width="1" height="79" uuid="f4ce719d-09f6-4adc-af87-4c07652287cd"/>
+			</line>
+			<line>
+				<reportElement x="594" y="340" width="1" height="97" uuid="3b9f4ed3-7e21-4e49-9b8d-1be4c24b71cc"/>
+			</line>
+			<line>
+				<reportElement x="18" y="340" width="577" height="1" uuid="c648f475-de01-4bb1-85e2-29b3f07c6411"/>
+			</line>
+			<line>
+				<reportElement x="18" y="358" width="576" height="1" uuid="0e973df0-fa0b-4759-ac9d-856de1fed7c1"/>
+			</line>
+			<line>
+				<reportElement x="18" y="438" width="577" height="1" uuid="77a262a5-09ae-47dd-aa91-0288c82a239e"/>
+			</line>
+			<staticText>
+				<reportElement x="228" y="9" width="146" height="41" uuid="f538a142-e7c6-4184-b16e-5831695f01a2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="22" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tax Invoice]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="20" y="51" width="361" height="30" uuid="b51606e5-6717-4417-a206-a8dbef4c2ca3"/>
+				<textElement>
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Adopt Nettech Pvt Ltd.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="18" y="81" width="360" height="84" uuid="e510bb87-bb20-4136-b000-d2a12f77d80d"/>
+				<textElement>
+					<font size="14"/>
+				</textElement>
+				<text><![CDATA[A303 , Mondeal Heighs ,
+Near Wide Angle Cinema , S G Road , ahmedabad 380058
+Phone : 9879390876
+Fax : 0
+Email : contact@adoptnet.tech
+Web Site : adoptnettech.com]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="11" y="700" width="577" height="80" backcolor="#DCE9F1" uuid="5ff372ab-c397-42a5-9dcd-3a0e0fc2b7ec"/>
+				<text><![CDATA[Adopt Nettech Pvt Ltd. 
+Bank Name: ADOPT BANK
+Account Numbers: 
+Ugx: 12345678901234
+Usd: 12345678901234
+Branch: KYADONDO Branch]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="18" y="458" width="270" height="70" uuid="27c04f9e-12ef-477f-869c-539b4611c236"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Declaration
+We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="315" y="458" width="125" height="20" uuid="0af365af-8fcc-4f08-ae92-01a048d20d17"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SUB TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="315" y="480" width="125" height="20" uuid="099fa3ec-fdae-442a-bf59-a0942c09f2f3"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[VAT TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="315" y="500" width="125" height="20" uuid="bf03654b-50bb-4550-8669-3f2963c6f00d"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="315" y="521" width="100" height="20" uuid="43051c53-1760-43fb-8c8c-59a28524aa2c"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[BALANCE DUE]]></text>
+			</staticText>
+			<textField pattern="###0.00">
+				<reportElement mode="Transparent" x="440" y="458" width="148" height="19" backcolor="#FFFCFC" uuid="6558ab38-7286-492f-b1f5-55d6e7d02894">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{charge}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00">
+				<reportElement mode="Transparent" x="440" y="479" width="148" height="18" backcolor="#C5C5C5" uuid="5f75f7b8-d065-43da-9d49-40b4112bb146">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tax}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00">
+				<reportElement x="440" y="499" width="149" height="19" uuid="3f628252-bdb5-4e45-90b6-5c5a2165a596">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+			<textField pattern="UGX ###0.00">
+				<reportElement x="415" y="522" width="174" height="40" uuid="46375d1b-a601-414b-84db-1a317d25d097">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="22" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="19" y="284" width="101" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="6577d842-1d87-4ec3-83ab-278f0b5ea917"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  INVOICE NO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="595" y="284" width="1" height="38" uuid="2d12e718-3ece-497c-b757-d8ecd2e3f5df"/>
+			</line>
+			<staticText>
+				<reportElement mode="Opaque" x="122" y="284" width="88" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="1934e6ba-37e6-4cb4-b864-2088ab363759"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  DATE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="211" y="284" width="103" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="3dc18057-0058-49c5-9fe1-eb7144af6eb0"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  TOTAL DUE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="315" y="284" width="90" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="f5ebf3f8-0866-4ea7-9dd9-fbbe476d41cd"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  DUE DATE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="407" y="284" width="93" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="872b5573-3a91-4e1a-b298-60b87abbad04"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  TERMS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="501" y="284" width="93" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="e0bbf67c-3250-4262-9d9c-c1b75a8b1cd4"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  ENCLOSED]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="412" y="303" width="44" height="24" uuid="779481f3-6bbc-4361-90ed-b70763670c13"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Net 30]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="303" width="100" height="16" uuid="9dc5cc28-9a32-4dcb-bbf2-1ebd4804c5c3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{number}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="121" y="303" width="89" height="17" uuid="ba668684-d037-495d-bfec-2ece2a65d6d4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{billDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="212" y="303" width="99" height="16" uuid="0ca75bba-2335-40d6-89a3-2f063fdfe096">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="303" width="80" height="17" uuid="8eadd40f-4f9c-4cd0-b508-d765fcec053a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="19" y="341" width="181" height="17" forecolor="#609D9E" backcolor="#DCE9F1" uuid="52f03c95-95dc-46b0-a706-a2cb4623943f"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="202" y="341" width="123" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="36096a63-e9e8-4ba8-be88-abf0e80799b5"/>
+				<textElement>
+					<font fontName="SansSerif" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[   DESCRIPTION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="326" y="341" width="55" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="eda3bad2-75a1-48d0-8609-f6f91b934431"/>
+				<textElement>
+					<font fontName="SansSerif" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[   VAT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="382" y="341" width="55" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="0d7b6b01-524d-40ae-b02d-efc78220131d"/>
+				<textElement>
+					<font fontName="SansSerif" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[   QTY]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="438" y="341" width="66" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="ac45afd3-05de-4859-8df1-b6199ef4d04d"/>
+				<textElement>
+					<font fontName="SansSerif" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[   RATE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="505" y="341" width="87" height="17" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="74a070df-466b-433e-998a-399587945f0d"/>
+				<textElement>
+					<font fontName="SansSerif" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[   AMOUNT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="334" y="404" width="39" height="36" uuid="20ad7aba-d977-4655-88dd-610ad6100ac9"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[VAT                          18%]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="334" y="365" width="39" height="41" uuid="353311d2-70db-4793-861c-265384471e9d"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[VAT                          18%]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="399" y="373" width="15" height="24" uuid="ab4ac22f-3277-49d2-af59-ffc300f5f836"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="406" width="15" height="24" uuid="9d03372c-074a-47df-af31-50110b5e284f"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="77" y="173" width="182" height="20" forecolor="#4F90BB" backcolor="#DCE9F1" uuid="9962ce08-a522-4790-9b78-081f6ee3b16a"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  INVOICE TO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="80" y="200" width="160" height="14" uuid="51519cdd-d70a-4f17-9045-6d166c890eb2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{firstname}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="22" y="361" width="168" height="38" uuid="c4db73d1-c501-4ce8-bf78-219bc011f405"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="ChargeList" uuid="529fc8b7-29d2-4457-8ec4-ddb56ce41ee4">
+						<dataSourceExpression><![CDATA[((net.sf.jasperreports.engine.data.JRXmlDataSource)$P{REPORT_DATA_SOURCE}).dataSource("/invoice/invoiceDetail/invoiceList")]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="38" width="168">
+						<textField>
+							<reportElement x="0" y="0" width="100" height="30" uuid="efdf8cf6-46e0-4194-b18c-2f1e8787adc6"/>
+							<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<componentElement>
+				<reportElement x="440" y="365" width="61" height="38" uuid="c07bfa37-cdba-4d99-8b86-ab4197589f5e"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="ChargeList" uuid="939d4e35-955a-4c80-a4cd-a3b73eca5c41">
+						<dataSourceExpression><![CDATA[((net.sf.jasperreports.engine.data.JRXmlDataSource)$P{REPORT_DATA_SOURCE}).dataSource("/invoice/invoiceDetail/invoiceList")]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="30" width="61">
+						<textField>
+							<reportElement x="0" y="0" width="50" height="30" uuid="77f5d67d-7666-4ec9-8c41-e018109832ca"/>
+							<textFieldExpression><![CDATA[$F{price}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<componentElement>
+				<reportElement x="511" y="366" width="77" height="38" uuid="ee7f960a-9643-4779-aa40-053907d6c106"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="ChargeList" uuid="d7c91b01-3505-4274-9988-a9a83a4d478b">
+						<dataSourceExpression><![CDATA[((net.sf.jasperreports.engine.data.JRXmlDataSource)$P{REPORT_DATA_SOURCE}).dataSource("/invoice/invoiceDetail/invoiceList")]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="30" width="77">
+						<textField>
+							<reportElement x="0" y="0" width="50" height="30" uuid="91b9478a-2e0a-4e77-83dd-800e40c0ceec"/>
+							<textFieldExpression><![CDATA[$F{price}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<componentElement>
+				<reportElement x="206" y="363" width="119" height="38" uuid="a096da96-286d-4cb2-b5c2-d57f73e43af4"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="ChargeList" uuid="6053ac77-896f-4a34-92ab-dc0763a3b373">
+						<dataSourceExpression><![CDATA[((net.sf.jasperreports.engine.data.JRXmlDataSource)$P{REPORT_DATA_SOURCE}).dataSource("/invoice/invoiceDetail/invoiceList")]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="30" width="119">
+						<textField>
+							<reportElement x="0" y="0" width="80" height="30" uuid="a5917ff5-50b7-4b5f-a0e0-43f6f6f6d64a"/>
+							<textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+	</title>
+</jasperReport>
